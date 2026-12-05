@@ -18,11 +18,11 @@ object TopNav {
             ContentType.SERIES -> R.id.navSeries
         }
         listOf(R.id.navLive, R.id.navMovies, R.id.navSeries, R.id.navFav).forEach { id ->
-            val v = a.findViewById<View>(id)
+            val v = a.findViewById<View>(id) ?: return@forEach
             v.isActivated = id == selected
             v.setOnClickListener { if (id != selected) go(a, id, type) }
         }
-        a.findViewById<View>(R.id.btnSettingsTop).setOnClickListener {
+        a.findViewById<View>(R.id.btnSettingsTop)?.setOnClickListener {
             a.startActivity(Intent(a, SettingsActivity::class.java))
         }
     }

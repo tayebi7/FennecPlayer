@@ -35,6 +35,7 @@ class CategoryAdapter(
     class VH(view: View) : RecyclerView.ViewHolder(view) {
         val name: TextView = view.findViewById(R.id.tvName)
         val count: TextView = view.findViewById(R.id.tvCount)
+        val icon: ImageView = view.findViewById(R.id.ivCatIcon)
     }
 
     fun submit(list: List<Category>) {
@@ -60,6 +61,7 @@ class CategoryAdapter(
         val c = items[position]
         holder.name.text = c.name
         holder.count.text = if (c.count > 0) c.count.toString() else ""
+        holder.icon.setImageResource(if (c.id == "__fav__") R.drawable.ic_star_white else R.drawable.ic_globe)
         holder.itemView.isActivated = position == selected
         holder.itemView.setOnClickListener {
             val pos = holder.bindingAdapterPosition

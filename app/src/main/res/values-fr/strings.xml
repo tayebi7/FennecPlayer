@@ -88,4 +88,5 @@
     <string name="login_sub">Choisissez comment ajouter et lire votre contenu</string>
     <string name="hint_ok">OK = lire</string>
     <string name="hint_fav">Appui long = favori</string>
+    <string name="categories">Catégories</string>
 </resources>

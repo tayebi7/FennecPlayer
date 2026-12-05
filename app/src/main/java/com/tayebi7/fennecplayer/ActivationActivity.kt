@@ -72,6 +72,12 @@ class ActivationActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.btnBack).setOnClickListener { onBackPressedDispatcher.onBackPressed() }
         btnLoginConnect.setOnClickListener { connect() }
+        findViewById<View>(R.id.ivEye).setOnClickListener {
+            val hidden = etPassword.transformationMethod is android.text.method.PasswordTransformationMethod
+            etPassword.transformationMethod =
+                if (hidden) null else android.text.method.PasswordTransformationMethod.getInstance()
+            etPassword.setSelection(etPassword.text.length)
+        }
 
         // بدون قائمة محفوظة: زر الرجوع يغلق التطبيق بدل العودة لحلقة الإضافة
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {

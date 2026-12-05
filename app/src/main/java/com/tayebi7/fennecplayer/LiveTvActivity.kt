@@ -206,6 +206,11 @@ class LiveTvActivity : AppCompatActivity() {
         channelAdapter.playingId = entry.id
         tvCurrentChannelName.text = entry.name
         findViewById<ImageView>(R.id.ivCurrentLogo).loadImage(entry.logo)
+        findViewById<TextView>(R.id.tvCurrentQuality)?.let { q ->
+            val m = Regex("\\b(4K|UHD|FHD|HD|SD)\\b", RegexOption.IGNORE_CASE).find(entry.name)?.value?.uppercase()
+            q.text = m
+            q.visibility = if (m == null) View.GONE else View.VISIBLE
+        }
         initPlayer()
         live?.play(url)
     }

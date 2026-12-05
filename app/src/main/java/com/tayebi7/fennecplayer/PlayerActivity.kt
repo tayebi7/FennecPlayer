@@ -49,6 +49,7 @@ class PlayerActivity : AppCompatActivity() {
             return
         }
         hideSystemBars()
+        playerView.requestFocus()
 
         aspect = AppSettings.aspect(this)
         applyAspect()
@@ -114,6 +115,24 @@ class PlayerActivity : AppCompatActivity() {
         super.onSaveInstanceState(outState)
         outState.putInt("index", index)
         outState.putLong("pos", position)
+    }
+
+    /** ريموت التلفزيون: زر القناة/الأسهم للتنقل بين العناصر عندما تكون أزرار التحكم مخفية. */
+    override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent): Boolean {
+        val p = player
+        if (p != null && urls.size > 1) {
+            when (keyCode) {
+                android.view.KeyEvent.KEYCODE_CHANNEL_UP, android.view.KeyEvent.KEYCODE_MEDIA_NEXT -> { p.seekToNextMediaItem(); return true }
+                android.view.KeyEvent.KEYCODE_CHANNEL_DOWN, android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS -> { p.seekToPreviousMediaItem(); return true }
+            }
+            if (!playerView.isControllerFullyVisible) {
+                when (keyCode) {
+                    android.view.KeyEvent.KEYCODE_DPAD_UP -> { p.seekToPreviousMediaItem(); return true }
+                    android.view.KeyEvent.KEYCODE_DPAD_DOWN -> { p.seekToNextMediaItem(); return true }
+                }
+            }
+        }
+        return super.onKeyDown(keyCode, event)
     }
 
     private fun updateTitle(i: Int) {

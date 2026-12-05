@@ -111,6 +111,7 @@ class BrowseActivity : AppCompatActivity() {
             val all = Category("*", getString(R.string.all), catalog.entries.size)
             val fav = Category(FAV_ID, getString(R.string.fav_category), favIds.size)
             categoryAdapter.submit(listOf(all, fav) + catalog.categories.filter { it.count > 0 })
+            rvCategories.post { rvCategories.findViewHolderForAdapterPosition(0)?.itemView?.requestFocus() }
             if (intent.getBooleanExtra(EXTRA_FAV, false)) {
                 categoryAdapter.select(1)
                 selectCategory(fav)

@@ -72,7 +72,7 @@ class LiveTvActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_live_tv)
+        setContentView(if (com.tayebi7.fennecplayer.ui.isTvDevice(this)) R.layout.activity_live_tv_tv else R.layout.activity_live_tv)
         findViewById<View>(android.R.id.content).applySystemBarsPadding()
         findViewById<View>(android.R.id.content).applySystemBarsPadding()
         val pl = PlaylistStore.load(this)
@@ -167,6 +167,7 @@ class LiveTvActivity : AppCompatActivity() {
             val fav = Category(FAV_ID, getString(R.string.fav_category), favIds.size)
             val cats = listOf(all, fav) + catalog.categories.filter { it.count > 0 }
             categoryAdapter.submit(cats)
+            rvCategories.post { rvCategories.findViewHolderForAdapterPosition(0)?.itemView?.requestFocus() }
 
             val startFav = intent.getBooleanExtra(EXTRA_FAV, false)
             if (startFav) {

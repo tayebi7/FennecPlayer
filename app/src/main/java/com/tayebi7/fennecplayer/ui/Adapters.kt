@@ -79,7 +79,8 @@ class CategoryAdapter(
 
 class ChannelAdapter(
     private val onClick: (Entry) -> Unit,
-    private val onLongClick: (Entry) -> Unit
+    private val onLongClick: (Entry) -> Unit,
+    private val layoutRes: Int = R.layout.item_channel
 ) : RecyclerView.Adapter<ChannelAdapter.VH>() {
 
     private var items: List<Entry> = emptyList()
@@ -97,7 +98,7 @@ class ChannelAdapter(
     class VH(view: View) : RecyclerView.ViewHolder(view) {
         val logo: ImageView = view.findViewById(R.id.ivLogo)
         val name: TextView = view.findViewById(R.id.tvName)
-        val number: TextView = view.findViewById(R.id.tvNumber)
+        val number: TextView? = view.findViewById(R.id.tvNumber)
         val fav: ImageView = view.findViewById(R.id.ivFav)
         val quality: TextView = view.findViewById(R.id.tvQuality)
     }
@@ -108,13 +109,13 @@ class ChannelAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-        VH(LayoutInflater.from(parent.context).inflate(R.layout.item_channel, parent, false))
+        VH(LayoutInflater.from(parent.context).inflate(layoutRes, parent, false))
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val e = items[position]
         holder.name.text = e.name
         holder.logo.loadImage(e.logo)
-        holder.number.text = (position + 1).toString()
+        holder.number?.text = (position + 1).toString()
         val q = Regex("\\b(4K|UHD|FHD|HD|SD)\\b", RegexOption.IGNORE_CASE).find(e.name)?.value?.uppercase()
         holder.quality.text = q
         holder.quality.visibility = if (q == null) View.GONE else View.VISIBLE
@@ -150,6 +151,8 @@ class PosterAdapter(
         val poster: ImageView = view.findViewById(R.id.ivPoster)
         val name: TextView = view.findViewById(R.id.tvName)
         val fav: ImageView = view.findViewById(R.id.ivFav)
+        val quality: TextView = view.findViewById(R.id.tvQuality)
+        val rating: TextView = view.findViewById(R.id.tvRating)
     }
 
     fun submit(list: List<Entry>) {
@@ -165,6 +168,12 @@ class PosterAdapter(
         holder.name.text = e.name
         holder.poster.loadImage(e.logo)
         holder.fav.visibility = if (e.id in favIds) View.VISIBLE else View.GONE
+        val q = Regex("\\b(4K|UHD|FHD|HD|SD)\\b", RegexOption.IGNORE_CASE).find(e.name)?.value?.uppercase()
+        holder.quality.text = q
+        holder.quality.visibility = if (q == null) View.GONE else View.VISIBLE
+        val r = e.rating?.toDoubleOrNull()?.takeIf { it > 0.0 }
+        holder.rating.text = r?.let { "★ " + String.format(java.util.Locale.US, "%.1f", it) }.orEmpty()
+        holder.rating.visibility = if (r == null) View.GONE else View.VISIBLE
         holder.itemView.setOnClickListener {
             val pos = holder.bindingAdapterPosition
             if (pos != RecyclerView.NO_POSITION) onClick(items[pos])

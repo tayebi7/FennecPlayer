@@ -19,7 +19,7 @@
         android:theme="@style/FennecTheme">
 
         <activity
-            android:name=".MainActivity"
+            android:name=".SplashActivity"
             android:exported="true"
             android:screenOrientation="sensorLandscape">
             <intent-filter>

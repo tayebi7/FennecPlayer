@@ -131,7 +131,8 @@ object Repo {
                         categoryId = it.categoryId ?: "", type = type,
                         url = XtreamApiService.buildMovieUrl(
                             p.server, u, pw, it.streamId, it.containerExtension?.ifEmpty { null } ?: "mp4"
-                        )
+                        ),
+                        rating = it.rating
                     )
                 }
                 build(cats.map { Category(it.categoryId ?: "", it.categoryName ?: "—") }, items)
@@ -141,7 +142,7 @@ object Repo {
                 val items = api.getSeries(u, pw).list().map {
                     Entry(
                         id = it.seriesId.toString(), name = it.name ?: "—", logo = it.cover,
-                        categoryId = it.categoryId ?: "", type = type, url = null
+                        categoryId = it.categoryId ?: "", type = type, url = null, rating = it.rating
                     )
                 }
                 build(cats.map { Category(it.categoryId ?: "", it.categoryName ?: "—") }, items)

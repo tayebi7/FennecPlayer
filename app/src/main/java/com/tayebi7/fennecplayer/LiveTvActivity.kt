@@ -1,5 +1,6 @@
 package com.tayebi7.fennecplayer
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import com.tayebi7.fennecplayer.ui.loadImage
@@ -38,16 +39,20 @@ class LiveTvActivity : AppCompatActivity() {
 
     private lateinit var rvCategories: RecyclerView
     private lateinit var rvChannels: RecyclerView
-    private lateinit var playerView: PlayerView
+    private var playerView: PlayerView? = null
     private lateinit var tvCategoryTitle: TextView
-    private lateinit var tvCurrentChannelName: TextView
+    private var tvCurrentChannelName: TextView? = null
     private lateinit var tvEmpty: TextView
     private lateinit var etSearch: EditText
     private lateinit var progress: ProgressBar
-    private lateinit var btnFullscreen: ImageButton
+    private var btnFullscreen: ImageButton? = null
 
     private val categoryAdapter = CategoryAdapter { selectCategory(it) }
-    private val channelAdapter = ChannelAdapter({ play(it) }, { toggleFavorite(it) })
+    private val hasPreview by lazy { findViewById<View?>(R.id.playerView) != null }
+    private val channelAdapter by lazy {
+        if (hasPreview) ChannelAdapter({ play(it) }, { toggleFavorite(it) })
+        else ChannelAdapter({ play(it) }, { toggleFavorite(it) }, R.layout.item_channel_tile)
+    }
 
     private var catalog: Catalog = Catalog.EMPTY
     private var currentCategory: Category? = null
@@ -70,7 +75,13 @@ class LiveTvActivity : AppCompatActivity() {
         setContentView(R.layout.activity_live_tv)
         findViewById<View>(android.R.id.content).applySystemBarsPadding()
         findViewById<View>(android.R.id.content).applySystemBarsPadding()
-        playlistId = PlaylistStore.load(this)?.id.orEmpty()
+        val pl = PlaylistStore.load(this)
+        if (pl == null) {
+            startActivity(Intent(this, ActivationActivity::class.java))
+            finish()
+            return
+        }
+        playlistId = pl.id
         initViews()
         onBackPressedDispatcher.addCallback(this, backCallback)
         loadData()
@@ -100,12 +111,16 @@ class LiveTvActivity : AppCompatActivity() {
         com.tayebi7.fennecplayer.ui.TopNav.bind(this, com.tayebi7.fennecplayer.data.ContentType.LIVE, intent.getBooleanExtra(EXTRA_FAV, false))
 
         rvCategories.layoutManager = LinearLayoutManager(this)
-        rvChannels.layoutManager = LinearLayoutManager(this)
+        rvChannels.layoutManager = if (hasPreview) LinearLayoutManager(this) else {
+            val dm = resources.displayMetrics
+            val span = ((dm.widthPixels / dm.density - 260f) / 150f).toInt().coerceIn(2, 8)
+            androidx.recyclerview.widget.GridLayoutManager(this, span)
+        }
         rvCategories.adapter = categoryAdapter
         rvChannels.adapter = channelAdapter
 
-        btnFullscreen.setOnClickListener { setFullscreen(!fullscreen) }
-        playerView.setOnClickListener { setFullscreen(!fullscreen) }
+        btnFullscreen?.setOnClickListener { setFullscreen(!fullscreen) }
+        playerView?.setOnClickListener { setFullscreen(!fullscreen) }
 
         etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
@@ -119,9 +134,10 @@ class LiveTvActivity : AppCompatActivity() {
 
     private fun initPlayer() {
         if (player != null) return
+        val pv = playerView ?: return
         val p = FennecPlayerManager.createPlayer(this)
         player = p
-        playerView.player = p
+        pv.player = p
         live = FennecPlayerManager.LiveFallback(p) { code ->
             Toast.makeText(this, getString(R.string.channel_error, code), Toast.LENGTH_SHORT).show()
         }
@@ -130,7 +146,7 @@ class LiveTvActivity : AppCompatActivity() {
     private fun releasePlayer() {
         live?.release()
         live = null
-        playerView.player = null
+        playerView?.player = null
         player?.release()
         player = null
     }
@@ -159,7 +175,7 @@ class LiveTvActivity : AppCompatActivity() {
             } else {
                 selectCategory(all)
                 // نتابع من آخر قناة تم تشغيلها
-                if (current == null) {
+                if (current == null && hasPreview) {
                     val last = Resume.lastChannel(this@LiveTvActivity, playlistId)
                     (catalog.entries.firstOrNull { it.id == last } ?: visibleChannels.firstOrNull())?.let { play(it) }
                 }
@@ -201,11 +217,20 @@ class LiveTvActivity : AppCompatActivity() {
 
     private fun play(entry: Entry) {
         val url = entry.url ?: return
-        current = entry
         Resume.setLastChannel(this, playlistId, entry.id)
+        if (!hasPreview) {
+            // بدون نافذة معاينة (الهاتف/التابلت): نفتح المشغّل بملء الشاشة مع التنقل بين قنوات القائمة الحالية
+            val list = visibleChannels.filter { it.url != null }
+            PlayerActivity.start(
+                this, ArrayList(list.map { it.name }), ArrayList(list.map { it.url!! }),
+                list.indexOfFirst { it.id == entry.id }.coerceAtLeast(0)
+            )
+            return
+        }
+        current = entry
         channelAdapter.playingId = entry.id
-        tvCurrentChannelName.text = entry.name
-        findViewById<ImageView>(R.id.ivCurrentLogo).loadImage(entry.logo)
+        tvCurrentChannelName?.text = entry.name
+        findViewById<ImageView>(R.id.ivCurrentLogo)?.loadImage(entry.logo)
         findViewById<TextView>(R.id.tvCurrentQuality)?.let { q ->
             val m = Regex("\\b(4K|UHD|FHD|HD|SD)\\b", RegexOption.IGNORE_CASE).find(entry.name)?.value?.uppercase()
             q.text = m
@@ -223,6 +248,7 @@ class LiveTvActivity : AppCompatActivity() {
     }
 
     private fun setFullscreen(enable: Boolean) {
+        if (playerView == null) return
         fullscreen = enable
         backCallback.isEnabled = enable
         val side = if (enable) View.GONE else View.VISIBLE
@@ -235,7 +261,7 @@ class LiveTvActivity : AppCompatActivity() {
             if (enable) 0 else 12.dp(), if (enable) 0 else 12.dp(),
             if (enable) 0 else 12.dp(), if (enable) 0 else 12.dp()
         )
-        if (enable) playerView.requestFocus()
+        if (enable) playerView?.requestFocus()
     }
 
     companion object {

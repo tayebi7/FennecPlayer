@@ -42,6 +42,12 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         findViewById<View>(R.id.btnReset).setOnClickListener { confirmReset() }
+        findViewById<View>(R.id.btnPlaylists).setOnClickListener { startActivity(Intent(this, PlaylistsActivity::class.java)) }
+        findViewById<View>(R.id.btnReloadData).setOnClickListener {
+            Repo.invalidate()
+            startActivity(Intent(this, LiveTvActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK))
+            finish()
+        }
 
         val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: ""
         findViewById<android.widget.TextView>(R.id.tvVersion).text = getString(R.string.settings_version, version)
@@ -77,7 +83,7 @@ class SettingsActivity : AppCompatActivity() {
                 PlaylistStore.clearAll(this)
                 getSharedPreferences("fennec_settings", MODE_PRIVATE).edit().clear().apply()
                 Repo.invalidate()
-                startActivity(Intent(this, MainActivity::class.java).addFlags(
+                startActivity(Intent(this, SplashActivity::class.java).addFlags(
                     Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
                 ))
                 finish()

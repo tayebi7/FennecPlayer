@@ -14,7 +14,8 @@ data class Entry(
     val categoryId: String,
     val type: ContentType,
     /** رابط التشغيل المباشر. يكون null لمسلسلات Xtream (تُجلب حلقاتها لاحقاً). */
-    val url: String?
+    val url: String?,
+    val rating: String? = null
 )
 
 data class Episode(

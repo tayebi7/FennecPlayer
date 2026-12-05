@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="5dp"
+    android:background="@drawable/bg_item" android:clickable="true" android:focusable="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" android:padding="10dp">
+        <ImageView android:id="@+id/ivLogo" android:layout_width="match_parent" android:layout_height="64dp" android:contentDescription="@null" android:scaleType="fitCenter" />
+        <TextView android:id="@+id/tvName" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:textColor="@color/text_primary" android:textSize="13sp" />
+    </LinearLayout>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|end" android:layout_margin="6dp" android:background="#E02B6BFF" android:paddingStart="6dp" android:paddingEnd="6dp" android:text="LIVE" android:textColor="#FFFFFF" android:textSize="9sp" android:textStyle="bold" />
+    <TextView android:id="@+id/tvNumber" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <TextView android:id="@+id/tvQuality" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <ImageView android:id="@+id/ivFav" android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="top|start" android:layout_margin="6dp" android:contentDescription="@null" android:src="@drawable/ic_star" android:visibility="gone" />
+</FrameLayout>

@@ -48,6 +48,7 @@ class PlaylistsActivity : AppCompatActivity() {
     private fun activate(p: Playlist) {
         PlaylistStore.setActive(this, p.id)
         Repo.invalidate()
+        startActivity(Intent(this, LiveTvActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK))
         finish()
     }
 

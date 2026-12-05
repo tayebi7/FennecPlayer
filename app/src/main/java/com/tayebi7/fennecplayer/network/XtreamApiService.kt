@@ -47,14 +47,16 @@ data class VodStreamModel(
     val name: String?,
     @SerializedName("stream_icon") val streamIcon: String?,
     @SerializedName("category_id") val categoryId: String?,
-    @SerializedName("container_extension") val containerExtension: String?
+    @SerializedName("container_extension") val containerExtension: String?,
+    val rating: String? = null
 )
 
 data class SeriesModel(
     @SerializedName("series_id") val seriesId: Int,
     val name: String?,
     val cover: String?,
-    @SerializedName("category_id") val categoryId: String?
+    @SerializedName("category_id") val categoryId: String?,
+    val rating: String? = null
 )
 
 // ───────── واجهة الاتصال ─────────

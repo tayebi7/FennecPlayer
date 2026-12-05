@@ -7,6 +7,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -44,3 +47,15 @@ jobs:
           name: Fennec-Player-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish APK to Releases (direct download link)
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Fennec-Player.apk
+          gh release delete latest-test --yes --cleanup-tag || true
+          gh release create latest-test Fennec-Player.apk \
+            --prerelease --target "$GITHUB_SHA" \
+            --title "Fennec Player - latest test build" \
+            --notes "Build from ${GITHUB_REF_NAME} (${GITHUB_SHA::7}). Download Fennec-Player.apk and install it."

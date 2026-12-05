@@ -84,4 +84,8 @@
     <string name="settings_reset">إعادة ضبط التطبيق</string>
     <string name="reset_confirm">سيتم حذف كل القوائم والمفضلة والإعدادات. هل تريد المتابعة؟</string>
     <string name="settings_version" formatted="true">الإصدار %s</string>
+    <string name="login_title">تسجيل الدخول</string>
+    <string name="login_sub">اختر طريقة إضافة وتشغيل المحتوى</string>
+    <string name="hint_ok">OK = تشغيل</string>
+    <string name="hint_fav">ضغطة مطولة = مفضلة</string>
 </resources>

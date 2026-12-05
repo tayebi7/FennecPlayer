@@ -65,6 +65,7 @@ class BrowseActivity : AppCompatActivity() {
         tvEmpty = findViewById(R.id.tvEmpty)
         etSearch = findViewById(R.id.etSearch)
         progress = findViewById(R.id.progress)
+        com.tayebi7.fennecplayer.ui.TopNav.bind(this, type, intent.getBooleanExtra(EXTRA_FAV, false))
 
         findViewById<TextView>(R.id.tvTitle).setText(
             if (type == ContentType.SERIES) R.string.home_series else R.string.home_movies

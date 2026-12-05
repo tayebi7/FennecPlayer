@@ -84,4 +84,8 @@
     <string name="settings_reset">Réinitialiser l\'application</string>
     <string name="reset_confirm">Toutes les listes, favoris et paramètres seront supprimés. Continuer ?</string>
     <string name="settings_version" formatted="true">Version %s</string>
+    <string name="login_title">Connexion</string>
+    <string name="login_sub">Choisissez comment ajouter et lire votre contenu</string>
+    <string name="hint_ok">OK = lire</string>
+    <string name="hint_fav">Appui long = favori</string>
 </resources>

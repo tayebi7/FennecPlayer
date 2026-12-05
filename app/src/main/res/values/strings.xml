@@ -85,4 +85,8 @@
     <string name="settings_reset">Reset app</string>
     <string name="reset_confirm">This deletes all playlists, favorites and settings. Continue?</string>
     <string name="settings_version" formatted="true">Version %s</string>
+    <string name="login_title">Sign in</string>
+    <string name="login_sub">Choose how to add and play your content</string>
+    <string name="hint_ok">OK = play</string>
+    <string name="hint_fav">Long-press = favorite</string>
 </resources>

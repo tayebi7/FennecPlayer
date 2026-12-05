@@ -1,6 +1,8 @@
 package com.tayebi7.fennecplayer
 
 import android.os.Bundle
+import android.widget.ImageView
+import com.tayebi7.fennecplayer.ui.loadImage
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.KeyEvent
@@ -95,6 +97,7 @@ class LiveTvActivity : AppCompatActivity() {
         etSearch = findViewById(R.id.etSearch)
         progress = findViewById(R.id.progress)
         btnFullscreen = findViewById(R.id.btnFullscreen)
+        com.tayebi7.fennecplayer.ui.TopNav.bind(this, com.tayebi7.fennecplayer.data.ContentType.LIVE, intent.getBooleanExtra(EXTRA_FAV, false))
 
         rvCategories.layoutManager = LinearLayoutManager(this)
         rvChannels.layoutManager = LinearLayoutManager(this)
@@ -202,6 +205,7 @@ class LiveTvActivity : AppCompatActivity() {
         Resume.setLastChannel(this, playlistId, entry.id)
         channelAdapter.playingId = entry.id
         tvCurrentChannelName.text = entry.name
+        findViewById<ImageView>(R.id.ivCurrentLogo).loadImage(entry.logo)
         initPlayer()
         live?.play(url)
     }
@@ -218,6 +222,7 @@ class LiveTvActivity : AppCompatActivity() {
         backCallback.isEnabled = enable
         val side = if (enable) View.GONE else View.VISIBLE
         findViewById<View>(R.id.topBar).visibility = side
+        findViewById<View>(R.id.hintBar).visibility = side
         findViewById<View>(R.id.colCategories).visibility = side
         findViewById<View>(R.id.colChannels).visibility = side
         findViewById<View>(R.id.playerInfo).visibility = side

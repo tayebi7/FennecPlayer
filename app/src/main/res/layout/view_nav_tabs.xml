@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+    <ImageView android:layout_width="44dp" android:layout_height="44dp" android:layout_marginEnd="8dp" android:contentDescription="@null" android:src="@drawable/fennec_logo" />
+    <TextView android:id="@+id/navLive" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginStart="6dp"
+        android:background="@drawable/bg_pill" android:clickable="true" android:focusable="true" android:gravity="center"
+        android:paddingStart="18dp" android:paddingEnd="18dp" android:text="@string/home_live" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+    <TextView android:id="@+id/navMovies" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginStart="6dp"
+        android:background="@drawable/bg_pill" android:clickable="true" android:focusable="true" android:gravity="center"
+        android:paddingStart="18dp" android:paddingEnd="18dp" android:text="@string/home_movies" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+    <TextView android:id="@+id/navSeries" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginStart="6dp"
+        android:background="@drawable/bg_pill" android:clickable="true" android:focusable="true" android:gravity="center"
+        android:paddingStart="18dp" android:paddingEnd="18dp" android:text="@string/home_series" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+    <TextView android:id="@+id/navFav" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginStart="6dp"
+        android:background="@drawable/bg_pill" android:clickable="true" android:focusable="true" android:gravity="center"
+        android:paddingStart="18dp" android:paddingEnd="18dp" android:text="@string/home_favorites" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+</LinearLayout>

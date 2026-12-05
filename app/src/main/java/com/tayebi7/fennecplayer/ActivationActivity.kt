@@ -108,7 +108,7 @@ class ActivationActivity : AppCompatActivity() {
         tvM3uHint.visibility = if (tab == TAB_M3U) View.VISIBLE else View.GONE
         layoutFile.visibility = if (tab == TAB_FILE) View.VISIBLE else View.GONE
         btnLoginConnect.setText(if (tab == TAB_XTREAM) R.string.btn_login else R.string.btn_add)
-        val on = 0xFF22C7FF.toInt()
+        val on = 0xFFFFFFFF.toInt()
         val off = 0xFFB7D4EE.toInt()
         listOf(tabM3u to TAB_M3U, tabXtream to TAB_XTREAM, tabFile to TAB_FILE).forEach { (b, t) ->
             b.isActivated = t == tab

@@ -36,6 +36,8 @@
         android:textColor="@color/text_primary"
         android:textSize="15sp" />
 
+    <TextView android:id="@+id/tvQuality" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:background="@drawable/bg_badge" android:paddingStart="6dp" android:paddingEnd="6dp" android:textColor="#04203A" android:textSize="10sp" android:textStyle="bold" android:visibility="gone" />
+
     <ImageView
         android:id="@+id/ivFav"
         android:layout_width="18dp"

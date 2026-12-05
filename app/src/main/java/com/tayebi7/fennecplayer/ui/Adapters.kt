@@ -13,7 +13,7 @@ import com.tayebi7.fennecplayer.data.Entry
 import com.tayebi7.fennecplayer.data.Playlist
 import com.tayebi7.fennecplayer.data.PlaylistType
 
-private fun ImageView.loadImage(url: String?) {
+fun ImageView.loadImage(url: String?) {
     if (url.isNullOrBlank()) {
         Glide.with(this).clear(this)
         setImageResource(R.drawable.ic_placeholder)
@@ -34,6 +34,7 @@ class CategoryAdapter(
 
     class VH(view: View) : RecyclerView.ViewHolder(view) {
         val name: TextView = view.findViewById(R.id.tvName)
+        val count: TextView = view.findViewById(R.id.tvCount)
     }
 
     fun submit(list: List<Category>) {
@@ -57,7 +58,8 @@ class CategoryAdapter(
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val c = items[position]
-        holder.name.text = if (c.count > 0) "${c.name}  (${c.count})" else c.name
+        holder.name.text = c.name
+        holder.count.text = if (c.count > 0) c.count.toString() else ""
         holder.itemView.isActivated = position == selected
         holder.itemView.setOnClickListener {
             val pos = holder.bindingAdapterPosition
@@ -95,6 +97,7 @@ class ChannelAdapter(
         val name: TextView = view.findViewById(R.id.tvName)
         val number: TextView = view.findViewById(R.id.tvNumber)
         val fav: ImageView = view.findViewById(R.id.ivFav)
+        val quality: TextView = view.findViewById(R.id.tvQuality)
     }
 
     fun submit(list: List<Entry>) {
@@ -110,6 +113,9 @@ class ChannelAdapter(
         holder.name.text = e.name
         holder.logo.loadImage(e.logo)
         holder.number.text = (position + 1).toString()
+        val q = Regex("\\b(4K|UHD|FHD|HD|SD)\\b", RegexOption.IGNORE_CASE).find(e.name)?.value?.uppercase()
+        holder.quality.text = q
+        holder.quality.visibility = if (q == null) View.GONE else View.VISIBLE
         holder.fav.visibility = if (e.id in favIds) View.VISIBLE else View.GONE
         holder.itemView.isActivated = e.id == playingId
         holder.itemView.setOnClickListener {

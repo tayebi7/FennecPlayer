@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_dark">#050B1E</color>
-    <color name="bg_panel">#0B1B45</color>
+    <color name="bg_dark">#040C1C</color>
+    <color name="bg_panel">#0A1838</color>
     <color name="bg_card">#12296B</color>
     <color name="bg_card_focus">#1B3C92</color>
     <color name="royal">#2459E8</color>
@@ -9,8 +9,10 @@
     <color name="accent_soft">#3322C7FF</color>
     <color name="text_primary">#FFFFFF</color>
     <color name="text_secondary">#A9BFEA</color>
-    <color name="stroke">#2F4FA8</color>
+    <color name="stroke">#1B5CC8</color>
     <color name="success">#3DDC84</color>
     <color name="danger">#FFC857</color>
     <color name="star">#FFD54A</color>
+    <color name="blue_sel">#1E7BFF</color>
+    <color name="field_bg">#0C1D44</color>
 </resources>

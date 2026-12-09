@@ -89,4 +89,13 @@
     <string name="hint_ok">OK = lire</string>
     <string name="hint_fav">Appui long = favori</string>
     <string name="categories">Catégories</string>
+    <string name="home_recent">Récemment vus</string>
+    <string name="home_hero">Profitez avec Fennec Player</string>
+    <string name="tagline">Enjoy Your IPTV</string>
+    <string name="advanced_settings">Paramètres avancés</string>
+    <string name="btn_login_enter">Connexion</string>
+    <string name="add_playlist_title">Ajouter une playlist</string>
+    <string name="recent_empty">Rien regardé pour l’instant</string>
+    <string name="search_toggle">Rechercher</string>
+    <string name="categories_toggle">Catégories</string>
 </resources>

@@ -219,6 +219,9 @@ class LiveTvActivity : AppCompatActivity() {
     private fun play(entry: Entry) {
         val url = entry.url ?: return
         Resume.setLastChannel(this, playlistId, entry.id)
+        com.tayebi7.fennecplayer.data.Recent.add(
+            this, playlistId, com.tayebi7.fennecplayer.data.Recent.Item(entry.name, entry.logo, url, ContentType.LIVE)
+        )
         if (!hasPreview) {
             // بدون نافذة معاينة (الهاتف/التابلت): نفتح المشغّل بملء الشاشة مع التنقل بين قنوات القائمة الحالية
             val list = visibleChannels.filter { it.url != null }

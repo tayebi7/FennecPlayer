@@ -89,4 +89,13 @@
     <string name="hint_ok">OK = تشغيل</string>
     <string name="hint_fav">ضغطة مطولة = مفضلة</string>
     <string name="categories">التصنيفات</string>
+    <string name="home_recent">آخر المشاهدة</string>
+    <string name="home_hero">مشاهدة ممتعة مع Fennec Player</string>
+    <string name="tagline">Enjoy Your IPTV</string>
+    <string name="advanced_settings">إعدادات متقدمة</string>
+    <string name="btn_login_enter">دخول</string>
+    <string name="add_playlist_title">إضافة قائمة تشغيل</string>
+    <string name="recent_empty">لا توجد مشاهدات بعد</string>
+    <string name="search_toggle">بحث</string>
+    <string name="categories_toggle">التصنيفات</string>
 </resources>

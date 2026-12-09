@@ -72,6 +72,10 @@ class ActivationActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.btnBack).setOnClickListener { onBackPressedDispatcher.onBackPressed() }
         btnLoginConnect.setOnClickListener { connect() }
+        findViewById<View>(R.id.btnAdvanced).setOnClickListener {
+            val adv = findViewById<View>(R.id.layoutAdvanced)
+            adv.visibility = if (adv.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+        }
         findViewById<View>(R.id.ivEye).setOnClickListener {
             val hidden = etPassword.transformationMethod is android.text.method.PasswordTransformationMethod
             etPassword.transformationMethod =
@@ -199,7 +203,7 @@ class ActivationActivity : AppCompatActivity() {
             }
             PlaylistStore.save(this@ActivationActivity, playlist)
             Toast.makeText(this@ActivationActivity, R.string.saved, Toast.LENGTH_SHORT).show()
-            startActivity(Intent(this@ActivationActivity, LiveTvActivity::class.java).apply {
+            startActivity(Intent(this@ActivationActivity, HomeActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             })
             finish()

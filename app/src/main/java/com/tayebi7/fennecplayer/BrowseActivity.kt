@@ -154,6 +154,7 @@ class BrowseActivity : AppCompatActivity() {
     private fun open(entry: Entry) {
         val url = entry.url
         if (url != null) {
+            com.tayebi7.fennecplayer.data.Recent.add(this, playlistId, com.tayebi7.fennecplayer.data.Recent.Item(entry.name, entry.logo, url, entry.type))
             PlayerActivity.start(this, arrayListOf(entry.name), arrayListOf(url), 0)
             return
         }
@@ -180,6 +181,10 @@ class BrowseActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle(series.name)
             .setItems(labels) { _, which ->
+                com.tayebi7.fennecplayer.data.Recent.add(
+                    this, playlistId,
+                    com.tayebi7.fennecplayer.data.Recent.Item("${series.name} - ${episodes[which].title}", series.logo, episodes[which].url, series.type)
+                )
                 // نمرر كل الحلقات ليتم الانتقال التلقائي للحلقة التالية
                 PlayerActivity.start(
                     this,

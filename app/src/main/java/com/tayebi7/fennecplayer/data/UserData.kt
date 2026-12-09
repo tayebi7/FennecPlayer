@@ -65,3 +65,42 @@ object AppSettings {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("aspect", mode).apply()
     }
 }
+
+/** آخر ما تمت مشاهدته (قنوات وأفلام وحلقات) لكل قائمة تشغيل. */
+object Recent {
+    data class Item(val name: String, val logo: String?, val url: String, val type: ContentType)
+
+    private const val PREFS = "fennec_recent"
+    private const val MAX = 30
+
+    private fun key(playlistId: String) = "list_$playlistId"
+
+    fun list(context: Context, playlistId: String): List<Item> {
+        val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(key(playlistId), null) ?: return emptyList()
+        return try {
+            val arr = org.json.JSONArray(raw)
+            (0 until arr.length()).map {
+                val o = arr.getJSONObject(it)
+                Item(
+                    o.getString("n"), o.optString("l").ifEmpty { null }, o.getString("u"),
+                    runCatching { ContentType.valueOf(o.getString("t")) }.getOrDefault(ContentType.LIVE)
+                )
+            }
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    fun add(context: Context, playlistId: String, item: Item) {
+        val items = (listOf(item) + list(context, playlistId).filter { it.url != item.url }).take(MAX)
+        val arr = org.json.JSONArray()
+        items.forEach {
+            arr.put(org.json.JSONObject().put("n", it.name).put("l", it.logo ?: "").put("u", it.url).put("t", it.type.name))
+        }
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(key(playlistId), arr.toString()).apply()
+    }
+
+    fun clear(context: Context, playlistId: String) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(key(playlistId)).apply()
+    }
+}

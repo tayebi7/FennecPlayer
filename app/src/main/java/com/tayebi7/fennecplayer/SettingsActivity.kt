@@ -45,7 +45,7 @@ class SettingsActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnPlaylists).setOnClickListener { startActivity(Intent(this, PlaylistsActivity::class.java)) }
         findViewById<View>(R.id.btnReloadData).setOnClickListener {
             Repo.invalidate()
-            startActivity(Intent(this, LiveTvActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK))
+            startActivity(Intent(this, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK))
             finish()
         }
 

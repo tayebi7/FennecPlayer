@@ -98,4 +98,5 @@
     <string name="recent_empty">Rien regardé pour l’instant</string>
     <string name="search_toggle">Rechercher</string>
     <string name="categories_toggle">Catégories</string>
+    <string name="hint_sub_name">Nom de l’abonnement (ex. Mon IPTV)</string>
 </resources>

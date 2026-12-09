@@ -98,4 +98,5 @@
     <string name="recent_empty">لا توجد مشاهدات بعد</string>
     <string name="search_toggle">بحث</string>
     <string name="categories_toggle">التصنيفات</string>
+    <string name="hint_sub_name">اسم الاشتراك (مثال: IPTV الخاص بي)</string>
 </resources>

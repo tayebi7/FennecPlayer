@@ -8,6 +8,9 @@ import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import android.content.Context
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
@@ -72,10 +75,11 @@ class ActivationActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.btnBack).setOnClickListener { onBackPressedDispatcher.onBackPressed() }
         btnLoginConnect.setOnClickListener { connect() }
-        findViewById<View>(R.id.btnAdvanced).setOnClickListener {
-            val adv = findViewById<View>(R.id.layoutAdvanced)
-            adv.visibility = if (adv.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+        val onDone = TextView.OnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_DONE) { connect(); true } else false
         }
+        etPassword.setOnEditorActionListener(onDone)
+        etM3uUrl.setOnEditorActionListener(onDone)
         findViewById<View>(R.id.ivEye).setOnClickListener {
             val hidden = etPassword.transformationMethod is android.text.method.PasswordTransformationMethod
             etPassword.transformationMethod =
@@ -130,6 +134,12 @@ class ActivationActivity : AppCompatActivity() {
     private fun showError(msg: String) {
         tvStatus.text = msg
         tvStatus.visibility = View.VISIBLE
+        Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+    }
+
+    private fun hideKeyboard() {
+        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        currentFocus?.let { imm.hideSoftInputFromWindow(it.windowToken, 0) }
     }
 
     private fun displayName(uri: Uri): String =
@@ -140,6 +150,7 @@ class ActivationActivity : AppCompatActivity() {
         }.getOrNull() ?: (uri.lastPathSegment ?: "playlist.m3u")
 
     private fun connect() {
+        hideKeyboard()
         val name = etPlaylistName.text.toString().trim().ifEmpty { "Fennec TV" }
 
         // نبني القائمة (للملف المحلي ننسخه أولاً داخل مجلد التطبيق)
@@ -187,7 +198,7 @@ class ActivationActivity : AppCompatActivity() {
     private fun setBusy(busy: Boolean) {
         btnLoginConnect.isEnabled = !busy
         if (busy) btnLoginConnect.setText(R.string.verifying)
-        else btnLoginConnect.setText(if (mode == TAB_XTREAM) R.string.btn_login else R.string.btn_add)
+        else btnLoginConnect.setText(R.string.btn_login_enter)
         if (busy) tvStatus.visibility = View.GONE
     }
 

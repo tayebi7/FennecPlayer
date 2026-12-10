@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="300dp" android:height="80dp" android:gravity="start|top" android:drawable="@drawable/ic_tv_trapezoid" />
+</layer-list>

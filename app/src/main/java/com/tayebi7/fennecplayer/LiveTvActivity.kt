@@ -240,6 +240,7 @@ class LiveTvActivity : AppCompatActivity() {
             q.text = m
             q.visibility = if (m == null) View.GONE else View.VISIBLE
         }
+        findViewById<TextView>(R.id.tvPosition)?.text = getString(R.string.hint_position, visibleChannels.indexOfFirst { it.id == entry.id } + 1, visibleChannels.size)
         initPlayer()
         live?.play(url)
     }

@@ -108,4 +108,7 @@
     <string name="home_recent_sub">Recently watched</string>
     <string name="home_settings_sub">Settings</string>
     <string name="hint_open">OK = open</string>
+    <string name="home_menu">Main menu</string>
+    <string name="hint_position">%1$d / %2$d</string>
+    <string name="current_list">Current list: %1$s</string>
 </resources>

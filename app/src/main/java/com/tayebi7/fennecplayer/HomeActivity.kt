@@ -7,7 +7,10 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.tayebi7.fennecplayer.data.ContentType
+import androidx.lifecycle.lifecycleScope
 import com.tayebi7.fennecplayer.data.PlaylistStore
+import com.tayebi7.fennecplayer.data.Repo
+import kotlinx.coroutines.launch
 import com.tayebi7.fennecplayer.ui.applySystemBarsPadding
 
 /** الشاشة الرئيسية: Live TV / Movies / Series / Favorites / Recently watched / Settings. */
@@ -34,7 +37,13 @@ class HomeActivity : AppCompatActivity() {
             startActivity(Intent(this, ActivationActivity::class.java))
             return
         }
-        findViewById<TextView>(R.id.tvActivePlaylist).text = p.name
+        findViewById<TextView>(R.id.tvActivePlaylist).text = getString(R.string.current_list, p.name)
+        lifecycleScope.launch {
+            listOf(ContentType.LIVE to R.id.tvCountLive, ContentType.MOVIE to R.id.tvCountMovies, ContentType.SERIES to R.id.tvCountSeries).forEach { (t, id) ->
+                val n = runCatching { Repo.catalog(this@HomeActivity, t).entries.size }.getOrNull()
+                findViewById<TextView>(id).text = n?.toString() ?: "–"
+            }
+        }
     }
 
     /** بدون قائمة تشغيل تُفتح شاشة الإضافة بدل صفحة فارغة. */

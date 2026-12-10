@@ -100,4 +100,12 @@
     <string name="search_toggle">Search</string>
     <string name="categories_toggle">Categories</string>
     <string name="hint_sub_name">Subscription name (e.g. My IPTV)</string>
+    <string name="crash_title">The app closed unexpectedly last time</string>
+    <string name="home_live_sub">Live channels</string>
+    <string name="home_movies_sub">Movies</string>
+    <string name="home_series_sub">TV series</string>
+    <string name="home_fav_sub">Favorites</string>
+    <string name="home_recent_sub">Recently watched</string>
+    <string name="home_settings_sub">Settings</string>
+    <string name="hint_open">OK = open</string>
 </resources>

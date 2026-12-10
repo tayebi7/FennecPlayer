@@ -99,4 +99,12 @@
     <string name="search_toggle">Rechercher</string>
     <string name="categories_toggle">Catégories</string>
     <string name="hint_sub_name">Nom de l’abonnement (ex. Mon IPTV)</string>
+    <string name="crash_title">L’application s’est fermée de façon inattendue</string>
+    <string name="home_live_sub">Chaînes en direct</string>
+    <string name="home_movies_sub">Films</string>
+    <string name="home_series_sub">Séries</string>
+    <string name="home_fav_sub">Favoris</string>
+    <string name="home_recent_sub">Récemment vus</string>
+    <string name="home_settings_sub">Paramètres</string>
+    <string name="hint_open">OK = ouvrir</string>
 </resources>

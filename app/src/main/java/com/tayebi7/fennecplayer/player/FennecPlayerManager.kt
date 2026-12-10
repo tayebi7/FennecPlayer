@@ -19,7 +19,7 @@ object FennecPlayerManager {
     @OptIn(UnstableApi::class)
     fun createPlayer(context: Context): ExoPlayer {
         val http = DefaultHttpDataSource.Factory()
-            .setUserAgent(XtreamApiService.USER_AGENT)
+            .setUserAgent(XtreamApiService.userAgent)
             .setAllowCrossProtocolRedirects(true)
             .setConnectTimeoutMs(15000)
             .setReadTimeoutMs(20000)

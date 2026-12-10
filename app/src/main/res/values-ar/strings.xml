@@ -99,4 +99,12 @@
     <string name="search_toggle">بحث</string>
     <string name="categories_toggle">التصنيفات</string>
     <string name="hint_sub_name">اسم الاشتراك (مثال: IPTV الخاص بي)</string>
+    <string name="crash_title">أُغلق التطبيق بشكل غير متوقع في المرة السابقة</string>
+    <string name="home_live_sub">قنوات مباشرة</string>
+    <string name="home_movies_sub">أفلام</string>
+    <string name="home_series_sub">مسلسلات</string>
+    <string name="home_fav_sub">المفضلة</string>
+    <string name="home_recent_sub">آخر المشاهدة</string>
+    <string name="home_settings_sub">الإعدادات</string>
+    <string name="hint_open">OK = فتح / تشغيل</string>
 </resources>

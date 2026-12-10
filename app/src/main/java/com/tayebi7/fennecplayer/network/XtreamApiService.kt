@@ -120,7 +120,21 @@ interface XtreamApiService {
     ): Response<ResponseBody>
 
     companion object {
-        const val USER_AGENT = "FennecPlayer/1.1 (Android)"
+        const val USER_AGENT = "FennecPlayer/1.2 (Android)"
+        const val UA_VLC = "VLC/3.0.20 LibVLC/3.0.20"
+        const val UA_OKHTTP = "okhttp/4.12.0"
+
+        /** وكيل المستخدم الذي نجح مع السيرفر (بعض اللوحات ترفض الوكلاء غير المعروفين). */
+        @Volatile var userAgent: String = USER_AGENT
+
+        fun restoreUserAgent(c: android.content.Context) {
+            userAgent = c.getSharedPreferences("fennec_net", android.content.Context.MODE_PRIVATE)
+                .getString("ua", USER_AGENT) ?: USER_AGENT
+        }
+
+        fun saveUserAgent(c: android.content.Context) {
+            c.getSharedPreferences("fennec_net", android.content.Context.MODE_PRIVATE).edit().putString("ua", userAgent).apply()
+        }
 
         val httpClient: OkHttpClient by lazy {
             OkHttpClient.Builder()
@@ -130,7 +144,7 @@ interface XtreamApiService {
                 .followSslRedirects(true)
                 .addInterceptor { chain ->
                     chain.proceed(
-                        chain.request().newBuilder().header("User-Agent", USER_AGENT).build()
+                        chain.request().newBuilder().header("User-Agent", userAgent).build()
                     )
                 }
                 .build()

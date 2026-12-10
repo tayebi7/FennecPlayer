@@ -61,7 +61,7 @@ class CategoryAdapter(
         val c = items[position]
         holder.name.text = c.name
         holder.count.text = if (c.count > 0) c.count.toString() else ""
-        holder.icon.setImageResource(if (c.id == "__fav__") R.drawable.ic_star_white else R.drawable.ic_globe)
+        holder.icon.setImageResource(categoryIcon(c))
         holder.itemView.isActivated = position == selected
         holder.itemView.setOnClickListener {
             val pos = holder.bindingAdapterPosition
@@ -238,4 +238,21 @@ class PlaylistAdapter(
     }
 
     override fun getItemCount() = items.size
+}
+
+/** أيقونة التصنيف حسب اسمه (عربي/إنجليزي/فرنسي). */
+fun categoryIcon(c: Category): Int {
+    if (c.id == "__fav__") return R.drawable.ic_star_white
+    val n = c.name.lowercase()
+    fun has(vararg k: String) = k.any { n.contains(it) }
+    return when {
+        has("sport", "رياض", "bein", "كرة", "foot") -> R.drawable.ic_sports
+        has("movie", "film", "cinema", "vod", "أفلام", "افلام", "فيلم") -> R.drawable.ic_movies
+        has("series", "série", "serie", "مسلسل") -> R.drawable.ic_series
+        has("kid", "child", "cartoon", "enfant", "أطفال", "اطفال", "كرتون") -> R.drawable.ic_kids
+        has("music", "musique", "radio", "موسيق", "اغاني", "أغاني") -> R.drawable.ic_music
+        has("news", "info", "actu", "أخبار", "اخبار") -> R.drawable.ic_news
+        has("other", "autres", "منوع", "أخرى") -> R.drawable.ic_settings
+        else -> R.drawable.ic_globe
+    }
 }

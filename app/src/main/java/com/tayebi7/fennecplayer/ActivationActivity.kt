@@ -75,11 +75,16 @@ class ActivationActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.btnBack).setOnClickListener { onBackPressedDispatcher.onBackPressed() }
         btnLoginConnect.setOnClickListener { connect() }
+        findViewById<View>(R.id.btnAdvanced).setOnClickListener {
+            val adv = findViewById<View>(R.id.layoutAdvanced)
+            adv.visibility = if (adv.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+        }
         val onDone = TextView.OnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) { connect(); true } else false
         }
-        etPassword.setOnEditorActionListener(onDone)
         etM3uUrl.setOnEditorActionListener(onDone)
+        etServerUrl.setOnEditorActionListener(onDone)
+        etPlaylistName.setOnEditorActionListener(onDone)
         findViewById<View>(R.id.ivEye).setOnClickListener {
             val hidden = etPassword.transformationMethod is android.text.method.PasswordTransformationMethod
             etPassword.transformationMethod =

@@ -121,7 +121,8 @@ class IptvRepository {
             val seasonEpisodes = episodeRoot.optJSONArray(seasonKey) ?: JSONArray()
             for (i in 0 until seasonEpisodes.length()) {
                 val episode = seasonEpisodes.optJSONObject(i) ?: continue
-                val streamId = episode.optString("id").ifBlank { continue }
+                val streamId = episode.optString("id")
+                if (streamId.isBlank()) continue
                 val ext = episode.optString("container_extension").ifBlank { "mp4" }
                 val episodeName = episode.optString("title").ifBlank { "حلقة ${i + 1}" }
                 val displayTitle = "${episode.optString("episode_num", (i + 1).toString())}. $episodeName"
@@ -159,7 +160,8 @@ class IptvRepository {
             val id = when (type) {
                 ContentType.SERIES -> obj.optString("series_id")
                 else -> obj.optString("stream_id")
-            }.ifBlank { continue }
+            }
+            if (id.isBlank()) continue
             val catId = obj.optString("category_id")
             val extension = obj.optString("container_extension").ifBlank { if (type == ContentType.LIVE) "ts" else "mp4" }
             result += MediaEntry(

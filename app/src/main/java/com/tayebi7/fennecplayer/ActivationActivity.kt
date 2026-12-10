@@ -75,16 +75,11 @@ class ActivationActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.btnBack).setOnClickListener { onBackPressedDispatcher.onBackPressed() }
         btnLoginConnect.setOnClickListener { connect() }
-        findViewById<View>(R.id.btnAdvanced).setOnClickListener {
-            val adv = findViewById<View>(R.id.layoutAdvanced)
-            adv.visibility = if (adv.visibility == View.VISIBLE) View.GONE else View.VISIBLE
-        }
         val onDone = TextView.OnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) { connect(); true } else false
         }
         etM3uUrl.setOnEditorActionListener(onDone)
-        etServerUrl.setOnEditorActionListener(onDone)
-        etPlaylistName.setOnEditorActionListener(onDone)
+        etPassword.setOnEditorActionListener(onDone)
         findViewById<View>(R.id.ivEye).setOnClickListener {
             val hidden = etPassword.transformationMethod is android.text.method.PasswordTransformationMethod
             etPassword.transformationMethod =
@@ -161,9 +156,12 @@ class ActivationActivity : AppCompatActivity() {
         // نبني القائمة (للملف المحلي ننسخه أولاً داخل مجلد التطبيق)
         when (mode) {
             TAB_XTREAM -> {
-                val server = UrlUtils.normalizeServer(etServerUrl.text.toString())
-                val user = etUsername.text.toString().trim()
-                val pass = etPassword.text.toString().trim()
+                // إن لصق المستخدم رابط get.php كاملاً في خانة السيرفر نستخرج منه البيانات
+                val raw = etServerUrl.text.toString()
+                val fromLink = if (raw.contains("username=", true)) UrlUtils.xtreamFromM3u(UrlUtils.normalizeUrl(raw)) else null
+                val server = fromLink?.first ?: UrlUtils.normalizeServer(raw)
+                val user = fromLink?.second ?: etUsername.text.toString().trim()
+                val pass = fromLink?.third ?: etPassword.text.toString().trim()
                 if (server.isEmpty() || user.isEmpty() || pass.isEmpty()) {
                     showError(getString(R.string.err_xtream_fields)); return
                 }

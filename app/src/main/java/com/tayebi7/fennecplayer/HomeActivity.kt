@@ -24,6 +24,7 @@ class HomeActivity : AppCompatActivity() {
         bind(R.id.btnFav) { showFavoritesPicker() }
         bind(R.id.btnRecent) { startActivity(Intent(this, RecentActivity::class.java)) }
         findViewById<View>(R.id.btnSettings).setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
+        findViewById<View>(R.id.btnSettingsTop).setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
         findViewById<View>(R.id.btnLive).requestFocus()
     }
 

@@ -15,11 +15,29 @@ import com.tayebi7.fennecplayer.network.XtreamApiService
 
 object FennecPlayerManager {
 
+    /** بعض المزودين يحجبون وكيل مستخدم دون آخر: نجرب هذه القائمة بالتتابع عند الفشل. */
+    val USER_AGENTS = listOf(
+        "VLC/3.0.20 LibVLC/3.0.20",
+        "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36",
+        "okhttp/4.12.0"
+    )
+
+    /** نص الخطأ مع رمز HTTP إن وُجد، ليعرف المستخدم السبب الحقيقي. */
+    @OptIn(UnstableApi::class)
+    fun describe(e: PlaybackException): String {
+        var c: Throwable? = e
+        while (c != null) {
+            if (c is androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException) return "${e.errorCodeName} (HTTP ${c.responseCode})"
+            c = c.cause
+        }
+        return e.errorCodeName
+    }
+
     /** ينشئ مشغلاً جديداً. على كل شاشة أن تحرره بنفسها في onStop/onDestroy. */
     @OptIn(UnstableApi::class)
-    fun createPlayer(context: Context): ExoPlayer {
+    fun createPlayer(context: Context, userAgent: String = XtreamApiService.userAgent): ExoPlayer {
         val http = DefaultHttpDataSource.Factory()
-            .setUserAgent(XtreamApiService.userAgent)
+            .setUserAgent(userAgent)
             .setAllowCrossProtocolRedirects(true)
             .setConnectTimeoutMs(15000)
             .setReadTimeoutMs(20000)
@@ -78,7 +96,7 @@ object FennecPlayerManager {
                 index++
                 load()
             } else {
-                onError(error.errorCodeName)
+                onError(describe(error))
             }
         }
     }

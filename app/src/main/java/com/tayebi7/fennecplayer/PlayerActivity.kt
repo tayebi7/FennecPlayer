@@ -33,6 +33,7 @@ class PlayerActivity : AppCompatActivity() {
     private var position = 0L
     private var aspect = 0
     private val triedHls = HashSet<Int>()
+    private var uaIdx = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -79,8 +80,12 @@ class PlayerActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        startPlayer()
+    }
+
+    private fun startPlayer() {
         if (urls.isEmpty()) return
-        val p = FennecPlayerManager.createPlayer(this)
+        val p = FennecPlayerManager.createPlayer(this, FennecPlayerManager.USER_AGENTS[uaIdx])
         player = p
         playerView.player = p
         val start = index.coerceIn(0, urls.size - 1)
@@ -103,7 +108,19 @@ class PlayerActivity : AppCompatActivity() {
                     p.prepare(); p.playWhenReady = true
                     return
                 }
-                Toast.makeText(this@PlayerActivity, getString(R.string.play_error, error.errorCodeName), Toast.LENGTH_LONG).show()
+                if (uaIdx < FennecPlayerManager.USER_AGENTS.size - 1) {
+                    // جرّب وكيل مستخدم آخر بنفس العنصر
+                    uaIdx++
+                    triedHls.clear()
+                    index = i
+                    position = 0
+                    p.release()
+                    player = null
+                    playerView.player = null
+                    startPlayer()
+                    return
+                }
+                Toast.makeText(this@PlayerActivity, getString(R.string.play_error, FennecPlayerManager.describe(error)), Toast.LENGTH_LONG).show()
             }
         })
         updateTitle(p.currentMediaItemIndex)

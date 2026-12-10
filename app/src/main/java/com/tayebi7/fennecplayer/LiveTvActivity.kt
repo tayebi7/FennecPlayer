@@ -64,6 +64,7 @@ class LiveTvActivity : AppCompatActivity() {
 
     private var player: ExoPlayer? = null
     private var live: FennecPlayerManager.LiveFallback? = null
+    private var uaIdx = 0
     private var fullscreen = false
 
     private val backCallback = object : OnBackPressedCallback(false) {
@@ -108,6 +109,8 @@ class LiveTvActivity : AppCompatActivity() {
         etSearch = findViewById(R.id.etSearch)
         progress = findViewById(R.id.progress)
         btnFullscreen = findViewById(R.id.btnFullscreen)
+        findViewById<View?>(R.id.btnPrevCh)?.setOnClickListener { zap(-1) }
+        findViewById<View?>(R.id.btnNextCh)?.setOnClickListener { zap(1) }
         com.tayebi7.fennecplayer.ui.TopNav.bind(this, com.tayebi7.fennecplayer.data.ContentType.LIVE, intent.getBooleanExtra(EXTRA_FAV, false))
 
         rvCategories.layoutManager = LinearLayoutManager(this)
@@ -135,10 +138,17 @@ class LiveTvActivity : AppCompatActivity() {
     private fun initPlayer() {
         if (player != null) return
         val pv = playerView ?: return
-        val p = FennecPlayerManager.createPlayer(this)
+        val p = FennecPlayerManager.createPlayer(this, FennecPlayerManager.USER_AGENTS[uaIdx])
         player = p
         pv.player = p
         live = FennecPlayerManager.LiveFallback(p) { code ->
+            if (uaIdx < FennecPlayerManager.USER_AGENTS.size - 1) {
+                uaIdx++
+                val e = current
+                releasePlayer()
+                if (e != null) play(e)
+                return@LiveFallback
+            }
             Toast.makeText(this, getString(R.string.channel_error, code), Toast.LENGTH_SHORT).show()
         }
     }
@@ -234,6 +244,7 @@ class LiveTvActivity : AppCompatActivity() {
         current = entry
         channelAdapter.playingId = entry.id
         tvCurrentChannelName?.text = entry.name
+        findViewById<TextView?>(R.id.tvCurrentGroup)?.text = catalog.categories.firstOrNull { it.id == entry.categoryId }?.name.orEmpty()
         findViewById<ImageView>(R.id.ivCurrentLogo)?.loadImage(entry.logo)
         findViewById<TextView>(R.id.tvCurrentQuality)?.let { q ->
             val m = Regex("\\b(4K|UHD|FHD|HD|SD)\\b", RegexOption.IGNORE_CASE).find(entry.name)?.value?.uppercase()

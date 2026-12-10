@@ -20,15 +20,18 @@
         android:theme="@style/FennecTheme">
 
         <activity
-            android:name=".SplashActivity"
+            android:name="com.fennec.player.MainActivity"
             android:exported="true"
-            android:screenOrientation="sensorLandscape">
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity android:name=".SplashActivity" android:exported="false" android:screenOrientation="sensorLandscape" />
 
         <activity android:name=".HomeActivity" android:exported="false" android:screenOrientation="sensorLandscape" />
         <activity android:name=".RecentActivity" android:exported="false" android:screenOrientation="sensorLandscape" />

@@ -172,10 +172,8 @@ class ActivationActivity : AppCompatActivity() {
             TAB_M3U -> {
                 val url = UrlUtils.normalizeUrl(etM3uUrl.text.toString())
                 if (url.isEmpty()) { showError(getString(R.string.err_m3u_empty)); return }
-                val x = UrlUtils.xtreamFromM3u(url)
-                val playlist = if (x != null) Playlist(name = name, type = PlaylistType.XTREAM, server = x.first, username = x.second, password = x.third)
-                else Playlist(name = name, type = PlaylistType.M3U, m3uUrl = url)
-                verifyAndSave(playlist)
+                // رابط M3U يبقى M3U دائماً؛ لا نطلب منه اسم مستخدم أو كلمة مرور
+                verifyAndSave(Playlist(name = name, type = PlaylistType.M3U, m3uUrl = url))
             }
             else -> {
                 val uri = pickedUri

@@ -32,6 +32,7 @@ class PlayerActivity : AppCompatActivity() {
     private var index = 0
     private var position = 0L
     private var aspect = 0
+    private val triedHls = HashSet<Int>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,8 +40,9 @@ class PlayerActivity : AppCompatActivity() {
         playerView = findViewById(R.id.playerView)
         tvTitle = findViewById(R.id.tvTitle)
 
-        titles = intent.getStringArrayListExtra(EXTRA_TITLES).orEmpty()
-        urls = intent.getStringArrayListExtra(EXTRA_URLS).orEmpty()
+        if (pendingUrls.isNotEmpty()) { titles = pendingTitles; urls = pendingUrls }
+        else { titles = lastTitles; urls = lastUrls }
+        lastTitles = titles; lastUrls = urls; pendingTitles = emptyList(); pendingUrls = emptyList()
         index = savedInstanceState?.getInt("index") ?: intent.getIntExtra(EXTRA_INDEX, 0)
         position = savedInstanceState?.getLong("pos") ?: 0L
 
@@ -91,6 +93,16 @@ class PlayerActivity : AppCompatActivity() {
             }
 
             override fun onPlayerError(error: PlaybackException) {
+                val i = p.currentMediaItemIndex
+                val u = urls.getOrNull(i).orEmpty()
+                if (u.endsWith(".ts", true) && !triedHls.contains(i)) {
+                    triedHls.add(i)
+                    val pos = p.currentPosition
+                    p.replaceMediaItem(i, MediaItem.fromUri(u.dropLast(3) + ".m3u8"))
+                    p.seekTo(i, 0L)
+                    p.prepare(); p.playWhenReady = true
+                    return
+                }
                 Toast.makeText(this@PlayerActivity, getString(R.string.play_error, error.errorCodeName), Toast.LENGTH_LONG).show()
             }
         })
@@ -144,13 +156,15 @@ class PlayerActivity : AppCompatActivity() {
         private const val EXTRA_URLS = "urls"
         private const val EXTRA_INDEX = "index"
 
+        @Volatile private var pendingTitles: List<String> = emptyList()
+        @Volatile private var pendingUrls: List<String> = emptyList()
+        @Volatile private var lastTitles: List<String> = emptyList()
+        @Volatile private var lastUrls: List<String> = emptyList()
+
+        // القوائم الكبيرة لا تمر عبر Intent (حدّها ~1MB وتسبب انهيار التطبيق)
         fun start(context: Context, titles: ArrayList<String>, urls: ArrayList<String>, index: Int) {
-            context.startActivity(
-                Intent(context, PlayerActivity::class.java)
-                    .putStringArrayListExtra(EXTRA_TITLES, titles)
-                    .putStringArrayListExtra(EXTRA_URLS, urls)
-                    .putExtra(EXTRA_INDEX, index)
-            )
+            pendingTitles = titles; pendingUrls = urls
+            context.startActivity(Intent(context, PlayerActivity::class.java).putExtra(EXTRA_INDEX, index))
         }
     }
 }

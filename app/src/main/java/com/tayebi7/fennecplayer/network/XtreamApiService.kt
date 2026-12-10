@@ -120,7 +120,7 @@ interface XtreamApiService {
     ): Response<ResponseBody>
 
     companion object {
-        const val USER_AGENT = "FennecPlayer/1.2 (Android)"
+        const val USER_AGENT = "VLC/3.0.20 LibVLC/3.0.20"
         const val UA_VLC = "VLC/3.0.20 LibVLC/3.0.20"
         const val UA_OKHTTP = "okhttp/4.12.0"
 
@@ -161,19 +161,21 @@ interface XtreamApiService {
                 .create(XtreamApiService::class.java)
         }
 
+        private fun enc(v: String): String = java.net.URLEncoder.encode(v, "UTF-8").replace("+", "%20")
+
         fun buildLiveStreamUrl(
             baseUrl: String, username: String, password: String,
             streamId: Int, extension: String = "ts"
-        ): String = "${baseUrl.trim().removeSuffix("/")}/live/$username/$password/$streamId.$extension"
+        ): String = "${baseUrl.trim().removeSuffix("/")}/live/${enc(username)}/${enc(password)}/$streamId.$extension"
 
         fun buildMovieUrl(
             baseUrl: String, username: String, password: String,
             streamId: Int, extension: String = "mp4"
-        ): String = "${baseUrl.trim().removeSuffix("/")}/movie/$username/$password/$streamId.$extension"
+        ): String = "${baseUrl.trim().removeSuffix("/")}/movie/${enc(username)}/${enc(password)}/$streamId.$extension"
 
         fun buildEpisodeUrl(
             baseUrl: String, username: String, password: String,
             episodeId: String, extension: String = "mp4"
-        ): String = "${baseUrl.trim().removeSuffix("/")}/series/$username/$password/$episodeId.$extension"
+        ): String = "${baseUrl.trim().removeSuffix("/")}/series/${enc(username)}/${enc(password)}/$episodeId.$extension"
     }
 }

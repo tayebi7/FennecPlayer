@@ -61,6 +61,10 @@
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="@string/hint_ok" android:textColor="@color/text_primary" android:textSize="15sp" />
             <ImageView android:layout_width="22dp" android:layout_height="22dp" android:layout_marginStart="40dp" android:contentDescription="@null" android:src="@drawable/ic_star" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="@string/hint_fav" android:textColor="@color/text_primary" android:textSize="15sp" />
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <TextView android:id="@+id/tvPosition" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold" />
+            <ImageButton android:id="@+id/btnPrevCh" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginStart="8dp" android:background="@drawable/bg_item" android:contentDescription="@null" android:src="@drawable/ic_back" />
+            <ImageButton android:id="@+id/btnNextCh" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginStart="4dp" android:background="@drawable/bg_item" android:contentDescription="@null" android:src="@drawable/ic_arrow_next" />
         </LinearLayout>
     </LinearLayout>
     <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyle" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="center" android:indeterminateTint="@color/accent" android:visibility="gone" />

@@ -13,6 +13,9 @@ android {
         targetSdk = 35
         versionCode = 3
         versionName = "1.2"
+        // رابط خادم الربط عن بُعد (انشره من مجلد backend). يمكن تعيينه: -PFENNEC_API_BASE_URL=https://...
+        val api = (project.findProperty("FENNEC_API_BASE_URL") as String?) ?: System.getenv("FENNEC_API_BASE_URL") ?: ""
+        buildConfigField("String", "FENNEC_API_BASE_URL", "\"$api\"")
     }
 
     buildTypes {
@@ -28,6 +31,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    buildFeatures { buildConfig = true }
     kotlinOptions {
         jvmTarget = "17"
     }
@@ -56,5 +60,6 @@ dependencies {
     implementation("androidx.media3:media3-ui:1.4.1")
 
     // تحميل صور الشعارات والبوسترات
+    implementation("com.google.zxing:core:3.5.3")
     implementation("com.github.bumptech.glide:glide:4.16.0")
 }

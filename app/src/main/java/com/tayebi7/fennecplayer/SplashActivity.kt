@@ -12,7 +12,7 @@ import com.tayebi7.fennecplayer.data.PlaylistStore
 class SplashActivity : AppCompatActivity() {
     private val handler = Handler(Looper.getMainLooper())
     private val go = Runnable {
-        val next = if (PlaylistStore.load(this) == null) ActivationActivity::class.java else HomeActivity::class.java
+        val next = if (PlaylistStore.load(this) == null) RemotePairingActivity::class.java else HomeActivity::class.java
         startActivity(Intent(this, next))
         finish()
     }

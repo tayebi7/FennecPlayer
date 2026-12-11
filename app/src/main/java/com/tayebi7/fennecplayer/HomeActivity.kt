@@ -32,7 +32,7 @@ class HomeActivity : AppCompatActivity() {
         super.onResume()
         val p = PlaylistStore.load(this)
         if (p == null) {
-            startActivity(Intent(this, ActivationActivity::class.java))
+            startActivity(Intent(this, RemotePairingActivity::class.java))
             return
         }
         findViewById<TextView>(R.id.tvActivePlaylist).text = p.name

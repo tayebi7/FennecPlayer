@@ -30,6 +30,7 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".RemotePairingActivity" android:exported="false" android:screenOrientation="sensorLandscape" />
         <activity android:name=".HomeActivity" android:exported="false" android:screenOrientation="sensorLandscape" />
         <activity android:name=".RecentActivity" android:exported="false" android:screenOrientation="sensorLandscape" />
 

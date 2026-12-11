@@ -114,4 +114,24 @@
     <string name="hint_options">Options</string>
     <string name="opt_reload">Reload channels</string>
     <string name="opt_settings">Settings</string>
+    <string name="rp_title">Add playlist remotely</string>
+    <string name="rp_step1">Scan the QR code with your phone</string>
+    <string name="rp_step2">Enter your playlist details on the page</string>
+    <string name="rp_step3">Approve the request here</string>
+    <string name="rp_manual">Enter manually</string>
+    <string name="rp_new_code">New code</string>
+    <string name="rp_scan">Scan to add playlist</string>
+    <string name="rp_creating">Creating pairing code…</string>
+    <string name="rp_hint">Scan the code with your phone, fill in the playlist, then approve here. Valid for 10 minutes.</string>
+    <string name="rp_not_configured">Remote pairing server is not configured. Use manual entry.</string>
+    <string name="rp_fail">Could not create code: %1$s</string>
+    <string name="rp_expired">Code expired. Tap New code.</string>
+    <string name="rp_rejected">Request rejected. Tap New code to try again.</string>
+    <string name="rp_ap_title">Playlist request</string>
+    <string name="rp_ap_msg">Add this playlist to this device?\n\n%1$s\n%2$s</string>
+    <string name="rp_allow">Allow</string>
+    <string name="rp_deny">Deny</string>
+    <string name="rp_verifying">Receiving and verifying playlist…</string>
+    <string name="rp_verify_fail">Playlist check failed: %1$s</string>
+    <string name="rp_ok">Playlist added</string>
 </resources>

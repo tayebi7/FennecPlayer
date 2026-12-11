@@ -113,4 +113,24 @@
     <string name="hint_options">خيارات</string>
     <string name="opt_reload">إعادة تحميل القنوات</string>
     <string name="opt_settings">الإعدادات</string>
+    <string name="rp_title">إضافة قائمة عن بُعد</string>
+    <string name="rp_step1">امسح رمز QR بهاتفك</string>
+    <string name="rp_step2">أدخل بيانات القائمة في الصفحة</string>
+    <string name="rp_step3">وافق على الطلب هنا</string>
+    <string name="rp_manual">إدخال يدوي</string>
+    <string name="rp_new_code">رمز جديد</string>
+    <string name="rp_scan">امسح لإضافة القائمة</string>
+    <string name="rp_creating">جاري إنشاء رمز الربط…</string>
+    <string name="rp_hint">امسح الرمز بهاتفك، أدخل بيانات القائمة، ثم وافق هنا. الرمز صالح 10 دقائق.</string>
+    <string name="rp_not_configured">خادم الربط عن بُعد غير مضبوط. استخدم الإدخال اليدوي.</string>
+    <string name="rp_fail">تعذر إنشاء الرمز: %1$s</string>
+    <string name="rp_expired">انتهى الرمز. اضغط رمز جديد.</string>
+    <string name="rp_rejected">تم رفض الطلب. اضغط رمز جديد للمحاولة.</string>
+    <string name="rp_ap_title">طلب إضافة قائمة</string>
+    <string name="rp_ap_msg">هل تسمح بإضافة هذه القائمة إلى هذا الجهاز؟\n\n%1$s\n%2$s</string>
+    <string name="rp_allow">موافقة</string>
+    <string name="rp_deny">رفض</string>
+    <string name="rp_verifying">جاري استلام القائمة والتحقق منها…</string>
+    <string name="rp_verify_fail">فشل التحقق من القائمة: %1$s</string>
+    <string name="rp_ok">تمت إضافة القائمة</string>
 </resources>

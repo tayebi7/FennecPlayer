@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: fennec-remote-playlist
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fennec-remote-db
+          property: connectionString
+      - key: PLAYLIST_ENCRYPTION_KEY
+        sync: false
+
+databases:
+  - name: fennec-remote-db
+    plan: basic-256mb
+    databaseName: fennec_remote
+    user: fennec_remote_user

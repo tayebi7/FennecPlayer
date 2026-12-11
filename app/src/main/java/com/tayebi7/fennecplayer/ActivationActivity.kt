@@ -216,7 +216,7 @@ class ActivationActivity : AppCompatActivity() {
             PlaylistStore.save(this@ActivationActivity, playlist)
             Toast.makeText(this@ActivationActivity, R.string.saved, Toast.LENGTH_SHORT).show()
             startActivity(Intent(this@ActivationActivity, HomeActivity::class.java).apply {
-                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
             })
             finish()
         }

@@ -97,6 +97,7 @@ class RemotePairingActivity : AppCompatActivity() {
         handlingRequest = false
         deviceToken = null
         qrImage.setImageDrawable(null)
+        findViewById<View>(R.id.qrBox).setBackgroundColor(0x14000000)
         codeText.text = "---- ----"
         if (baseUrl.isEmpty() || baseUrl.contains("YOUR-RENDER-SERVICE")) {
             qrProgress.visibility = View.GONE
@@ -113,6 +114,7 @@ class RemotePairingActivity : AppCompatActivity() {
                 val pairUrl = result.get("pairUrl").asString
                 codeText.text = code.chunked(4).joinToString(" ")
                 qrImage.setImageBitmap(makeQr(pairUrl, 560))
+                findViewById<View>(R.id.qrBox).setBackgroundColor(Color.WHITE)
                 qrProgress.visibility = View.GONE
                 statusText.setText(R.string.rp_hint)
                 pollForRequest()

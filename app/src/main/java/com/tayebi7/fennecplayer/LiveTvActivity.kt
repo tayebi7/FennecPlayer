@@ -74,7 +74,13 @@ class LiveTvActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(if (com.tayebi7.fennecplayer.ui.isTvDevice(this) || resources.configuration.screenWidthDp >= 560) R.layout.activity_live_tv_tv else R.layout.activity_live_tv)
-        findViewById<View>(android.R.id.content).applySystemBarsPadding()
+        if (findViewById<View?>(R.id.playerView) != null) {
+            // شاشة عريضة: املأ الهاتف بالكامل (إخفاء أشرطة النظام مع إمكانية إظهارها بالسحب)
+            val c = androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
+            c.systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            c.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+            if (android.os.Build.VERSION.SDK_INT >= 28) window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES }
+        }
         findViewById<View>(android.R.id.content).applySystemBarsPadding()
         val pl = PlaylistStore.load(this)
         if (pl == null) {
@@ -111,6 +117,9 @@ class LiveTvActivity : AppCompatActivity() {
         btnFullscreen = findViewById(R.id.btnFullscreen)
         findViewById<View?>(R.id.hintCategory)?.setOnClickListener { zap(1) }
         findViewById<View?>(R.id.hintOptions)?.setOnClickListener { showOptions() }
+        findViewById<View?>(R.id.btnFsPrev)?.setOnClickListener { zap(-1); showFsControls() }
+        findViewById<View?>(R.id.btnFsNext)?.setOnClickListener { zap(1); showFsControls() }
+        findViewById<View?>(R.id.btnFsExit)?.setOnClickListener { setFullscreen(false) }
         findViewById<View?>(R.id.btnPrevCh)?.setOnClickListener { zap(-1) }
         findViewById<View?>(R.id.btnNextCh)?.setOnClickListener { zap(1) }
         com.tayebi7.fennecplayer.ui.TopNav.bind(this, com.tayebi7.fennecplayer.data.ContentType.LIVE, intent.getBooleanExtra(EXTRA_FAV, false))
@@ -127,12 +136,18 @@ class LiveTvActivity : AppCompatActivity() {
 
         btnFullscreen?.setOnClickListener { setFullscreen(!fullscreen) }
         val gd = android.view.GestureDetector(this, object : android.view.GestureDetector.SimpleOnGestureListener() {
-            override fun onDown(e: android.view.MotionEvent) = true
-            override fun onSingleTapUp(e: android.view.MotionEvent): Boolean { setFullscreen(!fullscreen); return true }
-            override fun onFling(e1: android.view.MotionEvent?, e2: android.view.MotionEvent, vx: Float, vy: Float): Boolean {
-                if (!fullscreen || e1 == null) return false
-                val dy = e2.y - e1.y
-                if (Math.abs(dy) > 120 && Math.abs(dy) > Math.abs(e2.x - e1.x)) { zap(if (dy < 0) 1 else -1); return true }
+            private var acc = 0f
+            private var done = false
+            override fun onDown(e: android.view.MotionEvent): Boolean { acc = 0f; done = false; return true }
+            override fun onSingleTapUp(e: android.view.MotionEvent): Boolean {
+                if (!fullscreen) setFullscreen(true) else showFsControls()
+                return true
+            }
+            override fun onScroll(e1: android.view.MotionEvent?, e2: android.view.MotionEvent, dx: Float, dy: Float): Boolean {
+                if (!fullscreen || done) return false
+                acc += dy
+                val th = 60 * resources.displayMetrics.density
+                if (Math.abs(acc) > th && Math.abs(dy) >= Math.abs(dx) * 0.5f) { done = true; zap(if (acc > 0) 1 else -1); return true }
                 return false
             }
         })
@@ -280,6 +295,14 @@ class LiveTvActivity : AppCompatActivity() {
         overlayHandler.postDelayed({ tv.visibility = View.GONE }, 2500)
     }
 
+    private fun showFsControls() {
+        val v = findViewById<View?>(R.id.fsControls) ?: return
+        v.visibility = View.VISIBLE
+        overlayHandler.removeCallbacks(hideFs)
+        overlayHandler.postDelayed(hideFs, 4000)
+    }
+    private val hideFs = Runnable { findViewById<View?>(R.id.fsControls)?.visibility = View.GONE }
+
     private fun changeCategory(delta: Int) {
         val n = categoryAdapter.itemCount
         if (n == 0) return
@@ -324,7 +347,7 @@ class LiveTvActivity : AppCompatActivity() {
             if (enable) 0 else 12.dp(), if (enable) 0 else 12.dp(),
             if (enable) 0 else 12.dp(), if (enable) 0 else 12.dp()
         )
-        if (enable) playerView?.requestFocus()
+        if (enable) { playerView?.requestFocus(); showFsControls() } else findViewById<View?>(R.id.fsControls)?.visibility = View.GONE
     }
 
     companion object {

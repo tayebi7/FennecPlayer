@@ -93,7 +93,8 @@ class BrowseActivity : AppCompatActivity() {
     private fun spanCount(): Int {
         val dm = resources.displayMetrics
         val widthDp = dm.widthPixels / dm.density
-        return (widthDp * 0.7f / 130f).toInt().coerceIn(3, 8)
+        val grid = if (widthDp >= 560f) widthDp * 0.74f else widthDp
+        return (grid / 115f).toInt().coerceIn(3, 8)
     }
 
     private fun loadData() {

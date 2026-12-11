@@ -37,7 +37,7 @@ object TopNav {
 
         val side = a.findViewById<View>(R.id.colCategories)
         // على الهاتف تبدأ قائمة التصنيفات مخفية في الأفلام والمسلسلات لتتسع الشبكة للأغلفة
-        if (side != null && type != ContentType.LIVE && !isTvDevice(a)) side.visibility = View.GONE
+        if (side != null && type != ContentType.LIVE && !isTvDevice(a) && a.resources.configuration.screenWidthDp < 560) side.visibility = View.GONE
         a.findViewById<View>(R.id.btnCatToggle)?.setOnClickListener {
             side?.visibility = if (side?.visibility == View.VISIBLE) View.GONE else View.VISIBLE
         }

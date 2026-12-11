@@ -50,7 +50,7 @@ class LiveTvActivity : AppCompatActivity() {
     private val categoryAdapter = CategoryAdapter { selectCategory(it) }
     private val hasPreview by lazy { findViewById<View?>(R.id.playerView) != null }
     private val channelAdapter by lazy {
-        if (hasPreview) ChannelAdapter({ play(it) }, { toggleFavorite(it) })
+        if (hasPreview) ChannelAdapter({ if (it.id == current?.id && !fullscreen) setFullscreen(true) else play(it) }, { toggleFavorite(it) })
         else ChannelAdapter({ play(it) }, { toggleFavorite(it) }, R.layout.item_channel_tile)
     }
 
@@ -73,7 +73,7 @@ class LiveTvActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(if (com.tayebi7.fennecplayer.ui.isTvDevice(this)) R.layout.activity_live_tv_tv else R.layout.activity_live_tv)
+        setContentView(if (com.tayebi7.fennecplayer.ui.isTvDevice(this) || resources.configuration.screenWidthDp >= 560) R.layout.activity_live_tv_tv else R.layout.activity_live_tv)
         findViewById<View>(android.R.id.content).applySystemBarsPadding()
         findViewById<View>(android.R.id.content).applySystemBarsPadding()
         val pl = PlaylistStore.load(this)
@@ -123,7 +123,17 @@ class LiveTvActivity : AppCompatActivity() {
         rvChannels.adapter = channelAdapter
 
         btnFullscreen?.setOnClickListener { setFullscreen(!fullscreen) }
-        playerView?.setOnClickListener { setFullscreen(!fullscreen) }
+        val gd = android.view.GestureDetector(this, object : android.view.GestureDetector.SimpleOnGestureListener() {
+            override fun onDown(e: android.view.MotionEvent) = true
+            override fun onSingleTapUp(e: android.view.MotionEvent): Boolean { setFullscreen(!fullscreen); return true }
+            override fun onFling(e1: android.view.MotionEvent?, e2: android.view.MotionEvent, vx: Float, vy: Float): Boolean {
+                if (!fullscreen || e1 == null) return false
+                val dy = e2.y - e1.y
+                if (Math.abs(dy) > 120 && Math.abs(dy) > Math.abs(e2.x - e1.x)) { zap(if (dy < 0) 1 else -1); return true }
+                return false
+            }
+        })
+        playerView?.setOnTouchListener { v, ev -> val r = gd.onTouchEvent(ev); if (r && ev.action == android.view.MotionEvent.ACTION_UP) v.performClick(); r }
 
         etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
@@ -252,8 +262,19 @@ class LiveTvActivity : AppCompatActivity() {
             q.visibility = if (m == null) View.GONE else View.VISIBLE
         }
         findViewById<TextView?>(R.id.tvPosition)?.text = getString(R.string.hint_position, visibleChannels.indexOfFirst { it.id == entry.id } + 1, visibleChannels.size)
+        if (fullscreen) showOverlay(entry)
         initPlayer()
         live?.play(url)
+    }
+
+    private val overlayHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private fun showOverlay(e: Entry) {
+        val tv = findViewById<TextView?>(R.id.tvOverlayName) ?: return
+        val idx = visibleChannels.indexOfFirst { it.id == e.id } + 1
+        tv.text = "$idx  ${e.name}"
+        tv.visibility = View.VISIBLE
+        overlayHandler.removeCallbacksAndMessages(null)
+        overlayHandler.postDelayed({ tv.visibility = View.GONE }, 2500)
     }
 
     private fun zap(delta: Int) {
@@ -292,6 +313,7 @@ class LiveTvActivity : AppCompatActivity() {
             when (keyCode) {
                 KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_CHANNEL_UP -> { zap(-1); return true }
                 KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN -> { zap(1); return true }
+                KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> { current?.let { showOverlay(it) }; return true }
             }
         }
         return super.onKeyDown(keyCode, event)

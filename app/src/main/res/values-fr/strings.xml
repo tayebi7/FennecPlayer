@@ -86,8 +86,8 @@
     <string name="settings_version" formatted="true">Version %s</string>
     <string name="login_title">Connexion</string>
     <string name="login_sub">Choisissez comment ajouter et lire votre contenu</string>
-    <string name="hint_ok">OK = lire</string>
-    <string name="hint_fav">Appui long = favori</string>
+    <string name="hint_ok">Lire la chaîne</string>
+    <string name="hint_fav">Ajouter aux favoris (appui long)</string>
     <string name="categories">Catégories</string>
     <string name="home_recent">Récemment vus</string>
     <string name="home_hero">Profitez avec Fennec Player</string>
@@ -108,4 +108,9 @@
     <string name="home_settings_sub">Paramètres</string>
     <string name="hint_open">OK = ouvrir</string>
     <string name="hint_position">%1$d / %2$d</string>
+    <string name="live_channels">Chaînes en direct</string>
+    <string name="hint_change_cat">Changer de catégorie</string>
+    <string name="hint_options">Options</string>
+    <string name="opt_reload">Recharger les chaînes</string>
+    <string name="opt_settings">Paramètres</string>
 </resources>

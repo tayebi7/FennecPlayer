@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="3dp"
-    android:background="@drawable/bg_item"
+    android:background="@drawable/bg_row"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center_vertical"
@@ -15,13 +15,16 @@
         android:layout_width="34dp"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:textColor="@color/text_secondary"
-        android:textSize="12sp" />
+        android:textColor="@color/text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
 
     <ImageView
         android:id="@+id/ivLogo"
-        android:layout_width="48dp"
-        android:layout_height="36dp"
+        android:layout_width="44dp"
+        android:layout_height="30dp"
+        android:background="@drawable/bg_logo_white"
+        android:padding="2dp"
         android:contentDescription="@null"
         android:scaleType="fitCenter" />
 
@@ -36,7 +39,7 @@
         android:textColor="@color/text_primary"
         android:textSize="15sp" />
 
-    <TextView android:id="@+id/tvQuality" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:background="@drawable/bg_badge" android:paddingStart="6dp" android:paddingEnd="6dp" android:textColor="#04203A" android:textSize="10sp" android:textStyle="bold" android:visibility="gone" />
+    <TextView android:id="@+id/tvQuality" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:background="@drawable/bg_badge_blue" android:paddingStart="7dp" android:paddingTop="1dp" android:paddingEnd="7dp" android:paddingBottom="1dp" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" android:visibility="gone" />
 
     <ImageView
         android:id="@+id/ivFav"

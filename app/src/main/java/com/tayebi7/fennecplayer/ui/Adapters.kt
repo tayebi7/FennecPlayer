@@ -53,6 +53,7 @@ class CategoryAdapter(
     }
 
     fun categoryAt(index: Int): Category? = items.getOrNull(index)
+    fun selectedIndex(): Int = selected
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
         VH(LayoutInflater.from(parent.context).inflate(R.layout.item_category, parent, false))

@@ -87,8 +87,8 @@
     <string name="settings_version" formatted="true">Version %s</string>
     <string name="login_title">Sign in</string>
     <string name="login_sub">Choose how to add and play your content</string>
-    <string name="hint_ok">OK = play</string>
-    <string name="hint_fav">Long-press = favorite</string>
+    <string name="hint_ok">Play channel</string>
+    <string name="hint_fav">Add to favorites (hold)</string>
     <string name="categories">Categories</string>
     <string name="home_recent">Recently watched</string>
     <string name="home_hero">Enjoy watching with Fennec Player</string>
@@ -109,4 +109,9 @@
     <string name="home_settings_sub">Settings</string>
     <string name="hint_open">OK = open</string>
     <string name="hint_position">%1$d / %2$d</string>
+    <string name="live_channels">Live Channels</string>
+    <string name="hint_change_cat">Change category</string>
+    <string name="hint_options">Options</string>
+    <string name="opt_reload">Reload channels</string>
+    <string name="opt_settings">Settings</string>
 </resources>

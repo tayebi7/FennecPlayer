@@ -109,6 +109,8 @@ class LiveTvActivity : AppCompatActivity() {
         etSearch = findViewById(R.id.etSearch)
         progress = findViewById(R.id.progress)
         btnFullscreen = findViewById(R.id.btnFullscreen)
+        findViewById<View?>(R.id.hintCategory)?.setOnClickListener { changeCategory(1) }
+        findViewById<View?>(R.id.hintOptions)?.setOnClickListener { showOptions() }
         findViewById<View?>(R.id.btnPrevCh)?.setOnClickListener { zap(-1) }
         findViewById<View?>(R.id.btnNextCh)?.setOnClickListener { zap(1) }
         com.tayebi7.fennecplayer.ui.TopNav.bind(this, com.tayebi7.fennecplayer.data.ContentType.LIVE, intent.getBooleanExtra(EXTRA_FAV, false))
@@ -277,6 +279,29 @@ class LiveTvActivity : AppCompatActivity() {
         overlayHandler.postDelayed({ tv.visibility = View.GONE }, 2500)
     }
 
+    private fun changeCategory(delta: Int) {
+        val n = categoryAdapter.itemCount
+        if (n == 0) return
+        val i = (categoryAdapter.selectedIndex() + delta).mod(n)
+        categoryAdapter.select(i)
+        categoryAdapter.categoryAt(i)?.let { selectCategory(it) }
+        rvCategories.scrollToPosition(i)
+    }
+
+    private fun showOptions() {
+        val items = arrayOf(getString(R.string.opt_reload), getString(R.string.opt_settings))
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(R.string.hint_options)
+            .setItems(items) { _, which ->
+                if (which == 0) {
+                    com.tayebi7.fennecplayer.data.Repo.invalidate()
+                    recreate()
+                } else startActivity(Intent(this, SettingsActivity::class.java))
+            }
+            .setNegativeButton(R.string.close, null)
+            .show()
+    }
+
     private fun zap(delta: Int) {
         if (visibleChannels.isEmpty()) return
         val idx = visibleChannels.indexOfFirst { it.id == current?.id }
@@ -315,6 +340,11 @@ class LiveTvActivity : AppCompatActivity() {
                 KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN -> { zap(1); return true }
                 KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> { current?.let { showOverlay(it) }; return true }
             }
+        }
+        else when (keyCode) {
+            KeyEvent.KEYCODE_PAGE_UP, KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_MEDIA_PREVIOUS -> { changeCategory(-1); return true }
+            KeyEvent.KEYCODE_PAGE_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_MEDIA_NEXT -> { changeCategory(1); return true }
+            KeyEvent.KEYCODE_MENU -> { showOptions(); return true }
         }
         return super.onKeyDown(keyCode, event)
     }

@@ -109,7 +109,7 @@
     <string name="hint_open">OK = فتح / تشغيل</string>
     <string name="hint_position">%1$d / %2$d</string>
     <string name="live_channels">القنوات المباشرة</string>
-    <string name="hint_change_cat">تغيير الفئة</string>
+    <string name="hint_change_cat">تغيير القناة</string>
     <string name="hint_options">خيارات</string>
     <string name="opt_reload">إعادة تحميل القنوات</string>
     <string name="opt_settings">الإعدادات</string>

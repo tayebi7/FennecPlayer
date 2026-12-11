@@ -110,7 +110,7 @@
     <string name="hint_open">OK = open</string>
     <string name="hint_position">%1$d / %2$d</string>
     <string name="live_channels">Live Channels</string>
-    <string name="hint_change_cat">Change category</string>
+    <string name="hint_change_cat">Change channel</string>
     <string name="hint_options">Options</string>
     <string name="opt_reload">Reload channels</string>
     <string name="opt_settings">Settings</string>

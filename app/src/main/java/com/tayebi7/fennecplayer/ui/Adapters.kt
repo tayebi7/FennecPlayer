@@ -31,6 +31,7 @@ class CategoryAdapter(
 
     private var items: List<Category> = emptyList()
     private var selected = 0
+    var layoutRes: Int = R.layout.item_category
 
     class VH(view: View) : RecyclerView.ViewHolder(view) {
         val name: TextView = view.findViewById(R.id.tvName)
@@ -56,7 +57,7 @@ class CategoryAdapter(
     fun selectedIndex(): Int = selected
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-        VH(LayoutInflater.from(parent.context).inflate(R.layout.item_category, parent, false))
+        VH(LayoutInflater.from(parent.context).inflate(layoutRes, parent, false))
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val c = items[position]

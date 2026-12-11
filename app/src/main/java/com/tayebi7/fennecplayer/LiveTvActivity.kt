@@ -50,7 +50,7 @@ class LiveTvActivity : AppCompatActivity() {
     private val categoryAdapter = CategoryAdapter { selectCategory(it) }
     private val hasPreview by lazy { findViewById<View?>(R.id.playerView) != null }
     private val channelAdapter by lazy {
-        if (hasPreview) ChannelAdapter({ if (it.id == current?.id && !fullscreen) setFullscreen(true) else play(it) }, { toggleFavorite(it) })
+        if (hasPreview) ChannelAdapter({ if (it.id == current?.id && !fullscreen) setFullscreen(true) else play(it) }, { toggleFavorite(it) }, R.layout.item_channel_tv)
         else ChannelAdapter({ play(it) }, { toggleFavorite(it) }, R.layout.item_channel_tile)
     }
 
@@ -109,7 +109,7 @@ class LiveTvActivity : AppCompatActivity() {
         etSearch = findViewById(R.id.etSearch)
         progress = findViewById(R.id.progress)
         btnFullscreen = findViewById(R.id.btnFullscreen)
-        findViewById<View?>(R.id.hintCategory)?.setOnClickListener { changeCategory(1) }
+        findViewById<View?>(R.id.hintCategory)?.setOnClickListener { zap(1) }
         findViewById<View?>(R.id.hintOptions)?.setOnClickListener { showOptions() }
         findViewById<View?>(R.id.btnPrevCh)?.setOnClickListener { zap(-1) }
         findViewById<View?>(R.id.btnNextCh)?.setOnClickListener { zap(1) }
@@ -121,6 +121,7 @@ class LiveTvActivity : AppCompatActivity() {
             val span = ((dm.widthPixels / dm.density - 260f) / 150f).toInt().coerceIn(2, 8)
             androidx.recyclerview.widget.GridLayoutManager(this, span)
         }
+        if (hasPreview) categoryAdapter.layoutRes = R.layout.item_category_tv
         rvCategories.adapter = categoryAdapter
         rvChannels.adapter = channelAdapter
 
@@ -342,8 +343,10 @@ class LiveTvActivity : AppCompatActivity() {
             }
         }
         else when (keyCode) {
-            KeyEvent.KEYCODE_PAGE_UP, KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_MEDIA_PREVIOUS -> { changeCategory(-1); return true }
-            KeyEvent.KEYCODE_PAGE_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_MEDIA_NEXT -> { changeCategory(1); return true }
+            KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_MEDIA_PREVIOUS -> { zap(-1); return true }
+            KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_MEDIA_NEXT -> { zap(1); return true }
+            KeyEvent.KEYCODE_PAGE_UP -> { changeCategory(-1); return true }
+            KeyEvent.KEYCODE_PAGE_DOWN -> { changeCategory(1); return true }
             KeyEvent.KEYCODE_MENU -> { showOptions(); return true }
         }
         return super.onKeyDown(keyCode, event)

@@ -109,7 +109,7 @@
     <string name="hint_open">OK = ouvrir</string>
     <string name="hint_position">%1$d / %2$d</string>
     <string name="live_channels">Chaînes en direct</string>
-    <string name="hint_change_cat">Changer de catégorie</string>
+    <string name="hint_change_cat">Changer de chaîne</string>
     <string name="hint_options">Options</string>
     <string name="opt_reload">Recharger les chaînes</string>
     <string name="opt_settings">Paramètres</string>

@@ -13,13 +13,11 @@ import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import com.google.gson.JsonObject
-import com.google.gson.JsonParser
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.MultiFormatWriter
-import com.tayebi7.fennecplayer.data.Playlist
 import com.tayebi7.fennecplayer.data.PlaylistStore
-import com.tayebi7.fennecplayer.data.PlaylistType
+import com.tayebi7.fennecplayer.data.RemotePlaylistRepository
+import com.tayebi7.fennecplayer.data.SupabaseClient
 import com.tayebi7.fennecplayer.data.Repo
 import com.tayebi7.fennecplayer.ui.applySystemBarsPadding
 import kotlinx.coroutines.Dispatchers
@@ -28,12 +26,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
-import java.util.concurrent.TimeUnit
 
 /**
  * إضافة قائمة عن بُعد: رمز QR + رمز من 8 أرقام. بيانات الاشتراك لا توضع داخل QR،
@@ -47,14 +40,6 @@ class RemotePairingActivity : AppCompatActivity() {
     private var deviceToken: String? = null
     private var handlingRequest = false
     private var pairJob: Job? = null
-
-    private val http = OkHttpClient.Builder()
-        .connectTimeout(12, TimeUnit.SECONDS)
-        .readTimeout(15, TimeUnit.SECONDS)
-        .callTimeout(20, TimeUnit.SECONDS)
-        .build()
-
-    private val baseUrl: String get() = BuildConfig.FENNEC_API_BASE_URL.trim().trimEnd('/')
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -99,7 +84,7 @@ class RemotePairingActivity : AppCompatActivity() {
         qrImage.setImageDrawable(null)
         findViewById<View>(R.id.qrBox).setBackgroundColor(0x14000000)
         codeText.text = "---- ----"
-        if (baseUrl.isEmpty() || baseUrl.contains("YOUR-RENDER-SERVICE")) {
+        if (!SupabaseClient.isConfigured) {
             qrProgress.visibility = View.GONE
             statusText.setText(R.string.rp_not_configured)
             return
@@ -108,10 +93,10 @@ class RemotePairingActivity : AppCompatActivity() {
         statusText.setText(R.string.rp_creating)
         pairJob = lifecycleScope.launch {
             try {
-                val result = withContext(Dispatchers.IO) { api("POST", "/api/pairings/start", "{}") }
-                val code = result.get("pairingCode").asString
-                deviceToken = result.get("deviceToken").asString
-                val pairUrl = result.get("pairUrl").asString
+                val session = withContext(Dispatchers.IO) { RemotePlaylistRepository.createSession() }
+                deviceToken = session.deviceToken
+                val code = session.code
+                val pairUrl = session.pairUrl
                 codeText.text = code.chunked(4).joinToString(" ")
                 qrImage.setImageBitmap(makeQr(pairUrl, 560))
                 findViewById<View>(R.id.qrBox).setBackgroundColor(Color.WHITE)
@@ -130,12 +115,12 @@ class RemotePairingActivity : AppCompatActivity() {
         while (lifecycleScope.coroutineContext.isActive) {
             delay(3000)
             try {
-                val status = withContext(Dispatchers.IO) { api("GET", "/api/pairings/status", token = token) }
-                when (status.get("status")?.asString) {
+                val st = withContext(Dispatchers.IO) { RemotePlaylistRepository.status(token) }
+                when (st.status) {
                     "pending" -> {
                         if (!handlingRequest) {
                             handlingRequest = true
-                            askApproval(status.get("requestId").asString, status.getAsJsonObject("playlist"))
+                            askApproval(st.requestId ?: return, st.name, st.type)
                         }
                         return
                     }
@@ -148,9 +133,9 @@ class RemotePairingActivity : AppCompatActivity() {
         }
     }
 
-    private fun askApproval(requestId: String, info: JsonObject?) {
-        val name = info?.get("name")?.asString ?: "Playlist"
-        val type = info?.get("type")?.asString ?: "IPTV"
+    private fun askApproval(requestId: String, nameIn: String?, typeIn: String?) {
+        val name = nameIn ?: "Playlist"
+        val type = typeIn ?: "IPTV"
         AlertDialog.Builder(this)
             .setTitle(R.string.rp_ap_title)
             .setMessage(getString(R.string.rp_ap_msg, name, type))
@@ -165,19 +150,7 @@ class RemotePairingActivity : AppCompatActivity() {
             statusText.setText(R.string.rp_verifying)
             try {
                 val token = deviceToken ?: throw IOException("no session")
-                val response = withContext(Dispatchers.IO) {
-                    api("POST", "/api/pairings/approve", """{"requestId":"$requestId"}""", token)
-                }
-                val p = response.getAsJsonObject("playlist")
-                val isM3u = p.get("type")?.asString == "M3U"
-                val playlist = Playlist(
-                    name = p.get("name")?.asString ?: "Fennec IPTV",
-                    type = if (isM3u) PlaylistType.M3U else PlaylistType.XTREAM,
-                    server = p.get("server")?.asString ?: "",
-                    username = p.get("username")?.asString ?: "",
-                    password = p.get("password")?.asString ?: "",
-                    m3uUrl = p.get("m3uUrl")?.asString ?: ""
-                )
+                val playlist = withContext(Dispatchers.IO) { RemotePlaylistRepository.approve(token, requestId) }
                 val error = Repo.verify(this@RemotePairingActivity, playlist)
                 if (error != null) throw IOException(error)
                 PlaylistStore.save(this@RemotePairingActivity, playlist)
@@ -194,21 +167,9 @@ class RemotePairingActivity : AppCompatActivity() {
         lifecycleScope.launch {
             runCatching {
                 val token = deviceToken ?: return@runCatching
-                withContext(Dispatchers.IO) { api("POST", "/api/pairings/reject", """{"requestId":"$requestId"}""", token) }
+                withContext(Dispatchers.IO) { RemotePlaylistRepository.reject(token, requestId) }
             }
             statusText.setText(R.string.rp_rejected)
-        }
-    }
-
-    private fun api(method: String, path: String, json: String? = null, token: String? = null): JsonObject {
-        val builder = Request.Builder().url(baseUrl + path).header("Accept", "application/json")
-        if (token != null) builder.header("Authorization", "Bearer $token")
-        if (method == "POST") builder.post((json ?: "{}").toRequestBody("application/json; charset=utf-8".toMediaType())) else builder.get()
-        http.newCall(builder.build()).execute().use { response ->
-            val body = response.body?.string().orEmpty()
-            val parsed = runCatching { JsonParser.parseString(body).asJsonObject }.getOrNull()
-            if (!response.isSuccessful) throw IOException(parsed?.get("error")?.asString ?: "HTTP ${response.code}")
-            return parsed ?: throw IOException("Invalid response")
         }
     }
 

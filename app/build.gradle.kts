@@ -14,7 +14,7 @@ android {
         versionCode = 3
         versionName = "1.2"
         // رابط خادم الربط عن بُعد (انشره من مجلد backend). يمكن تعيينه: -PFENNEC_API_BASE_URL=https://...
-        val api = (project.findProperty("FENNEC_API_BASE_URL") as String?) ?: System.getenv("FENNEC_API_BASE_URL") ?: ""
+        val api = (project.findProperty("FENNEC_API_BASE_URL") as String?) ?: System.getenv("FENNEC_API_BASE_URL") ?: "https://xvwrfzyfczwmvjeizioz.supabase.co"
         buildConfigField("String", "FENNEC_API_BASE_URL", "\"$api\"")
     }
 

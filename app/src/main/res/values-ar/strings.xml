@@ -121,7 +121,7 @@
     <string name="rp_new_code">رمز جديد</string>
     <string name="rp_scan">امسح لإضافة القائمة</string>
     <string name="rp_creating">جاري إنشاء رمز الربط…</string>
-    <string name="rp_hint">امسح الرمز بهاتفك، أدخل بيانات القائمة، ثم وافق هنا. الرمز صالح 10 دقائق.</string>
+    <string name="rp_hint">امسح الرمز بهاتفك، أدخل بيانات القائمة، ثم وافق هنا. الرمز صالح 5 دقائق.</string>
     <string name="rp_not_configured">خادم الربط عن بُعد غير مضبوط. استخدم الإدخال اليدوي.</string>
     <string name="rp_fail">تعذر إنشاء الرمز: %1$s</string>
     <string name="rp_expired">انتهى الرمز. اضغط رمز جديد.</string>

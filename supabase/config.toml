@@ -1,0 +1,9 @@
+project_id = "xvwrfzyfczwmvjeizioz"
+
+# الدوال تتحقق بنفسها (رمز الجلسة + رمز الجهاز)، لذلك لا تحتاج JWT.
+[functions.create-session]
+verify_jwt = false
+[functions.send-playlist]
+verify_jwt = false
+[functions.receive-playlist]
+verify_jwt = false

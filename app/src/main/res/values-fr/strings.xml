@@ -121,7 +121,7 @@
     <string name="rp_new_code">Nouveau code</string>
     <string name="rp_scan">Scannez pour ajouter</string>
     <string name="rp_creating">Création du code…</string>
-    <string name="rp_hint">Scannez, remplissez la playlist, puis approuvez ici. Valable 10 minutes.</string>
+    <string name="rp_hint">Scannez, remplissez la playlist, puis approuvez ici. Valable 5 minutes.</string>
     <string name="rp_not_configured">Serveur d\'appairage non configuré. Utilisez la saisie manuelle.</string>
     <string name="rp_fail">Impossible de créer le code : %1$s</string>
     <string name="rp_expired">Code expiré. Touchez Nouveau code.</string>

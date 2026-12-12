@@ -122,7 +122,7 @@
     <string name="rp_new_code">New code</string>
     <string name="rp_scan">Scan to add playlist</string>
     <string name="rp_creating">Creating pairing code…</string>
-    <string name="rp_hint">Scan the code with your phone, fill in the playlist, then approve here. Valid for 10 minutes.</string>
+    <string name="rp_hint">Scan the code with your phone, fill in the playlist, then approve here. Valid for 5 minutes.</string>
     <string name="rp_not_configured">Remote pairing server is not configured. Use manual entry.</string>
     <string name="rp_fail">Could not create code: %1$s</string>
     <string name="rp_expired">Code expired. Tap New code.</string>
